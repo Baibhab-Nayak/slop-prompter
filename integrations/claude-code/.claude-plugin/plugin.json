@@ -1,0 +1,9 @@
+{
+  "name": "slop-prompter",
+  "version": "2.0.0",
+  "description": "100% local, deterministic prompt analysis and contextual guidance injection for Claude Code via UserPromptSubmit.",
+  "author": {
+    "name": "Baibhab Nayak",
+    "email": "thebaibhab@gmail.com"
+  }
+}

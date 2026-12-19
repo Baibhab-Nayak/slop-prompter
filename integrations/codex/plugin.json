@@ -1,0 +1,10 @@
+{
+  "name": "slop-prompter",
+  "version": "2.0.0",
+  "description": "100% local, deterministic prompt analysis and contextual guidance injection for OpenAI Codex via hooks.json (UserPromptSubmit) and optional AGENTS.md preferences.",
+  "author": {
+    "name": "Baibhab Nayak",
+    "url": "https://github.com/Baibhab-Nayak/slop-prompter"
+  },
+  "repository": "https://github.com/Baibhab-Nayak/slop-prompter"
+}

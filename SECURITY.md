@@ -2,18 +2,20 @@
 
 ## Local-First Architecture
 
-Slop Prompter runs **100% locally in your browser**:
+Slop Prompter V1 and V2 run **100% locally**:
 
 - **Zero external AI API calls:** Prompts never leave your device.
-- **Zero telemetry or analytics:** No tracking scripts, cookies, or usage beacons are included.
-- **Zero API keys or accounts:** No credentials are stored or transmitted.
-- **Browser `localStorage` only:** Prompt history, user preferences, and custom presets are stored locally under versioned keys (`slop_prompter.*`). Note that browser `localStorage` is readable by scripts running in the same origin and by browser extensions with site access; you can clear all stored data anytime from **Settings → Privacy & Storage**.
+- **Zero telemetry or analytics:** No tracking scripts, cookies, or usage beacons are included (`logging.telemetryEnabled` is locked `false`).
+- **Loopback-Only Runtime (V2):** The local runtime binds exclusively to `127.0.0.1`, validates `Host` and `Origin` headers against loopback addresses (blocking DNS rebinding), and requires a Bearer token on control/enhancement endpoints.
+- **Secret Redaction:** Error logs, diagnostic reports, activity exports, and benchmark exports scrub keys/tokens (`token`, `secret`, `password`, `apiKey`, `Bearer ...`, `sk-...`, etc.).
+- **Local Storage:** V1 uses browser `localStorage` (`slop_prompter.*`); V2 stores config, manifest, and benchmark runs under `~/.slop-prompter/` (`0600`/`0700` file permissions where supported). You can clear stored data anytime from **Settings** or **Control Center → Privacy & Data**.
 
 ## Supported Versions
 
 | Version | Supported |
 | :--- | :--- |
-| `1.0.x` | Yes |
+| `2.0.x` (`v2-development`) | Yes |
+| `1.0.x` (`main`) | Yes |
 
 ## Reporting a Vulnerability
 

@@ -14,11 +14,14 @@ import {
   loadSavedContext,
   saveContext,
 } from './storage/localStore';
+import { BenchmarkPage } from './ui/components/BenchmarkPage';
 import { ContextInjectorDrawer } from './ui/components/ContextInjectorDrawer';
+import { ControlCenterModal } from './ui/components/ControlCenterModal';
 import { ControlStrip } from './ui/components/ControlStrip';
 import { HeaderBar } from './ui/components/HeaderBar';
 import { HeroSection } from './ui/components/HeroSection';
 import { HistoryDrawer } from './ui/components/HistoryDrawer';
+import { MonitoringModal } from './ui/components/MonitoringModal';
 import { PresetBar } from './ui/components/PresetBar';
 import { PresetsModal } from './ui/components/PresetsModal';
 import { RepairModal } from './ui/components/RepairModal';
@@ -29,6 +32,7 @@ import { useCustomPresets } from './ui/hooks/useCustomPresets';
 import { useLocalHistory } from './ui/hooks/useLocalHistory';
 import { usePreferences } from './ui/hooks/usePreferences';
 import { usePrompterEngine } from './ui/hooks/usePrompterEngine';
+import { useRuntimeBridge } from './ui/hooks/useRuntimeBridge';
 
 export function App() {
   const { preferences, updatePreferences, resetSettings, resetAllData } =
@@ -42,6 +46,7 @@ export function App() {
     removePreset,
     refreshPresets,
   } = useCustomPresets();
+  const runtimeBridge = useRuntimeBridge();
 
   const [rawInput, setRawInput] = useState('');
   const [config, setConfig] = useState<UserConfig>(() => ({
@@ -54,8 +59,16 @@ export function App() {
     injectedContext: loadSavedContext(),
   }));
 
+  const [pageMode, setPageMode] = useState<'composer' | 'benchmark'>('composer');
   const [activeDrawer, setActiveDrawer] = useState<
-    'context' | 'history' | 'settings' | 'repair' | 'presets' | null
+    | 'context'
+    | 'history'
+    | 'settings'
+    | 'control-center'
+    | 'monitor'
+    | 'repair'
+    | 'presets'
+    | null
   >(null);
 
   const handleEngineComplete = useCallback(
@@ -250,71 +263,113 @@ export function App() {
       <HeaderBar
         historyCount={history.length}
         contextCount={contextItemCount}
-        activeSection={result ? 'results' : 'workspace'}
+        activeSection={
+          pageMode === 'benchmark'
+            ? 'benchmark'
+            : result
+              ? 'results'
+              : 'workspace'
+        }
         hasResult={Boolean(result)}
-        onNavigateWorkspace={() => scrollToSection('top')}
-        onNavigateResults={() => scrollToSection('results-section')}
+        runtimeConnected={runtimeBridge.state.connected}
+        onNavigateWorkspace={() => {
+          setPageMode('composer');
+          scrollToSection('top');
+        }}
+        onNavigateResults={() => {
+          setPageMode('composer');
+          scrollToSection('results-section');
+        }}
+        onNavigateBenchmark={() => {
+          setPageMode('benchmark');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         onOpenRepair={() => setActiveDrawer('repair')}
         onOpenContext={() => setActiveDrawer('context')}
         onOpenHistory={() => setActiveDrawer('history')}
         onOpenSettings={() => setActiveDrawer('settings')}
+        onOpenControlCenter={() => setActiveDrawer('control-center')}
+        onOpenMonitor={() => setActiveDrawer('monitor')}
       />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 sm:px-6">
-        <HeroSection engineAvailable={engineAvailable} />
+        {pageMode === 'benchmark' ? (
+          <BenchmarkPage bridge={runtimeBridge} />
+        ) : (
+          <>
+            <HeroSection engineAvailable={engineAvailable} />
 
-        {/* Primary Composer */}
-        <section aria-label="Prompt composer" className="space-y-4">
-          <PresetBar
-            presets={allPresetsForBar}
-            customCount={customPresets.length}
-            activePresetId={config.selectedPresetId}
-            onSelectPreset={handleSelectPreset}
-            onOpenPresetsModal={() => setActiveDrawer('presets')}
-          />
+            {/* First-Class Benchmark Callout */}
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded border border-border bg-surface px-4 py-2.5 text-xs">
+              <span className="text-ink-muted">
+                <strong className="font-mono text-ink">Slop Prompter Benchmark:</strong>{' '}
+                {runtimeBridge.state.benchmarkRuns.length > 0
+                  ? `Latest controlled run (${runtimeBridge.state.benchmarkRuns[0].platform}): ${runtimeBridge.state.benchmarkRuns[0].baselineScore}/100 → ${runtimeBridge.state.benchmarkRuns[0].enhancedScore}/100 across ${runtimeBridge.state.benchmarkRuns[0].taskCount} task(s).`
+                  : 'Compare coding-agent output quality before & after Slop Prompter across Antigravity, Claude Code & Codex.'}
+              </span>
+              <button
+                type="button"
+                onClick={() => setPageMode('benchmark')}
+                className="font-mono text-[11px] font-medium text-signal hover:underline"
+              >
+                Open Benchmark →
+              </button>
+            </div>
 
-          <SlopInputPanel
-            value={rawInput}
-            error={validationError}
-            onChange={(next) => {
-              setRawInput(next);
-              if (validationError) clearValidationError();
-            }}
-            onClear={() => {
-              setRawInput('');
-              clearValidationError();
-              setConfig((prev) => ({ ...prev, selectedPresetId: undefined }));
-            }}
-            onSubmit={handleGenerate}
-          />
+            {/* Primary Composer */}
+            <section aria-label="Prompt composer" className="space-y-4">
+              <PresetBar
+                presets={allPresetsForBar}
+                customCount={customPresets.length}
+                activePresetId={config.selectedPresetId}
+                onSelectPreset={handleSelectPreset}
+                onOpenPresetsModal={() => setActiveDrawer('presets')}
+              />
 
-          <ControlStrip
-            config={config}
-            showHints={preferences.showContextualHints}
-            isGenerating={isGenerating}
-            contextItemCount={contextItemCount}
-            onChangeConfig={handleChangeConfig}
-            onOpenContextDrawer={() => setActiveDrawer('context')}
-            onGenerate={handleGenerate}
-          />
-        </section>
+              <SlopInputPanel
+                value={rawInput}
+                error={validationError}
+                onChange={(next) => {
+                  setRawInput(next);
+                  if (validationError) clearValidationError();
+                }}
+                onClear={() => {
+                  setRawInput('');
+                  clearValidationError();
+                  setConfig((prev) => ({ ...prev, selectedPresetId: undefined }));
+                }}
+                onSubmit={handleGenerate}
+              />
 
-        {/* Dedicated Results Experience */}
-        {result && (
-          <div className="mt-8 border-t border-border pt-6">
-            <ResultsSection
-              result={result}
-              engineAvailable={engineAvailable}
-              pendingReason={pendingReason}
-              onRegenerate={handleGenerate}
-              onSwitchPlatform={handleSwitchResultPlatform}
-              onIterate={iterate}
-              onUpdateManualPrompt={updateManualPrompt}
-              onUpdateAssumptions={updateAssumptions}
-              onSelectRevision={selectRevision}
-              onSelectAmbiguity={handleSelectAmbiguity}
-            />
-          </div>
+              <ControlStrip
+                config={config}
+                showHints={preferences.showContextualHints}
+                isGenerating={isGenerating}
+                contextItemCount={contextItemCount}
+                onChangeConfig={handleChangeConfig}
+                onOpenContextDrawer={() => setActiveDrawer('context')}
+                onGenerate={handleGenerate}
+              />
+            </section>
+
+            {/* Dedicated Results Experience */}
+            {result && (
+              <div className="mt-8 border-t border-border pt-6">
+                <ResultsSection
+                  result={result}
+                  engineAvailable={engineAvailable}
+                  pendingReason={pendingReason}
+                  onRegenerate={handleGenerate}
+                  onSwitchPlatform={handleSwitchResultPlatform}
+                  onIterate={iterate}
+                  onUpdateManualPrompt={updateManualPrompt}
+                  onUpdateAssumptions={updateAssumptions}
+                  onSelectRevision={selectRevision}
+                  onSelectAmbiguity={handleSelectAmbiguity}
+                />
+              </div>
+            )}
+          </>
         )}
       </main>
 
@@ -349,11 +404,31 @@ export function App() {
         open={activeDrawer === 'settings'}
         preferences={preferences}
         historyCount={history.length}
+        runtimeBridge={{
+          state: runtimeBridge.state,
+          onSetConnection: runtimeBridge.setConnection,
+          onRefresh: runtimeBridge.refresh,
+          onToggleEnabled: runtimeBridge.toggleEnabled,
+          onUpdateIntensity: runtimeBridge.updateIntensity,
+          onOpenControlCenter: () => setActiveDrawer('control-center'),
+        }}
         onClose={() => setActiveDrawer(null)}
         onUpdatePreferences={updatePreferences}
         onClearHistory={clearAllHistory}
         onResetSettings={handleResetSettingsOnly}
         onResetAll={handleResetAllData}
+      />
+
+      <ControlCenterModal
+        open={activeDrawer === 'control-center'}
+        onClose={() => setActiveDrawer(null)}
+        bridge={runtimeBridge}
+      />
+
+      <MonitoringModal
+        open={activeDrawer === 'monitor'}
+        onClose={() => setActiveDrawer(null)}
+        bridge={runtimeBridge}
       />
 
       <PresetsModal

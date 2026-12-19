@@ -1,7 +1,10 @@
 import {
+  Activity,
+  FlaskConical,
   Github,
   History,
   Menu,
+  Sliders,
   SlidersHorizontal,
   Wrench,
   X,
@@ -11,14 +14,18 @@ import { useState } from 'react';
 interface HeaderBarProps {
   historyCount: number;
   contextCount: number;
-  activeSection: 'workspace' | 'results';
+  activeSection: 'workspace' | 'results' | 'benchmark';
   hasResult: boolean;
+  runtimeConnected?: boolean;
   onNavigateWorkspace: () => void;
   onNavigateResults: () => void;
+  onNavigateBenchmark?: () => void;
   onOpenRepair: () => void;
   onOpenContext: () => void;
   onOpenHistory: () => void;
   onOpenSettings: () => void;
+  onOpenControlCenter?: () => void;
+  onOpenMonitor?: () => void;
 }
 
 export function HeaderBar({
@@ -26,12 +33,16 @@ export function HeaderBar({
   contextCount,
   activeSection,
   hasResult,
+  runtimeConnected,
   onNavigateWorkspace,
   onNavigateResults,
+  onNavigateBenchmark,
   onOpenRepair,
   onOpenContext,
   onOpenHistory,
   onOpenSettings,
+  onOpenControlCenter,
+  onOpenMonitor,
 }: HeaderBarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -115,6 +126,21 @@ export function HeaderBar({
             Output
           </button>
 
+          {onNavigateBenchmark && (
+            <button
+              type="button"
+              onClick={onNavigateBenchmark}
+              className={`flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium transition-colors ${
+                activeSection === 'benchmark'
+                  ? 'bg-surface-elevated text-signal'
+                  : 'text-ink-muted hover:bg-surface hover:text-ink'
+              }`}
+            >
+              <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Benchmark</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onOpenRepair}
@@ -161,6 +187,34 @@ export function HeaderBar({
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Settings</span>
           </button>
+
+          {onOpenControlCenter && (
+            <button
+              type="button"
+              onClick={onOpenControlCenter}
+              className="flex items-center gap-1.5 rounded border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-signal/60 hover:text-signal"
+            >
+              <Sliders className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
+              <span>Control Center</span>
+              {runtimeConnected && (
+                <span
+                  aria-label="Runtime connected"
+                  className="h-1.5 w-1.5 rounded-full bg-signal"
+                />
+              )}
+            </button>
+          )}
+
+          {onOpenMonitor && (
+            <button
+              type="button"
+              onClick={onOpenMonitor}
+              className="flex items-center gap-1.5 rounded border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-signal/60 hover:text-signal"
+            >
+              <Activity className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
+              <span>Monitor</span>
+            </button>
+          )}
 
           <a
             href="https://github.com/slop-prompter/slop-prompter"
@@ -228,6 +282,18 @@ export function HeaderBar({
             >
               Output
             </button>
+            {onNavigateBenchmark && (
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigateBenchmark();
+                  setMobileMenuOpen(false);
+                }}
+                className="rounded px-3 py-2 text-left text-sm font-medium text-signal hover:bg-surface-elevated"
+              >
+                Benchmark
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
@@ -263,6 +329,33 @@ export function HeaderBar({
             >
               Settings
             </button>
+            {onOpenControlCenter && (
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenControlCenter();
+                  setMobileMenuOpen(false);
+                }}
+                className="flex items-center justify-between rounded px-3 py-2 text-left text-sm font-medium text-signal hover:bg-surface-elevated"
+              >
+                <span>V2 Control Center</span>
+                {runtimeConnected && (
+                  <span className="h-2 w-2 rounded-full bg-signal" />
+                )}
+              </button>
+            )}
+            {onOpenMonitor && (
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenMonitor();
+                  setMobileMenuOpen(false);
+                }}
+                className="flex items-center justify-between rounded px-3 py-2 text-left text-sm font-medium text-ink hover:bg-surface-elevated"
+              >
+                <span>Transparency &amp; Monitor</span>
+              </button>
+            )}
             <a
               href="https://github.com/slop-prompter/slop-prompter"
               target="_blank"

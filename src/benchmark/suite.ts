@@ -1,0 +1,363 @@
+import type {
+  BenchmarkCategory,
+  BenchmarkTaskDefinition,
+} from '../shared/benchmarkProtocol';
+
+export const BENCHMARK_CATEGORY_LABELS: Record<BenchmarkCategory, string> = {
+  bug_fixing: 'Bug Fixing',
+  debugging: 'Debugging',
+  feature_implementation: 'Feature Implementation',
+  ui_ux: 'UI/UX Improvements',
+  refactoring: 'Code Refactoring',
+  performance: 'Performance Optimization',
+  documentation: 'Documentation',
+  test_generation: 'Test Generation',
+  security: 'Security Tasks',
+  ambiguous_poor: 'Ambiguous / Poorly Written',
+  complex_multistep: 'Complex Multi-Step',
+  minimal_change: 'Minimal-Change Tasks',
+};
+
+export const V2_BENCHMARK_SUITE: BenchmarkTaskDefinition[] = [
+  // 1. Bug Fixing
+  {
+    id: 'bf-01',
+    title: 'Fix Null Token Crash in Auth Middleware',
+    category: 'bug_fixing',
+    difficulty: 'simple',
+    description: 'Auth header parser crashes when Authorization header omits Bearer prefix.',
+    rawPrompt: 'fix the auth header crash when token is empty or missing',
+    requirements: ['Guard missing or malformed Authorization header', 'Return 401 cleanly', 'Add regression test'],
+    constraints: ['Do not alter session cookie logic', 'Avoid adding dependencies'],
+    expectedChangedPaths: ['src/auth/middleware.ts', 'tests/auth/middleware.test.ts'],
+    protectedPaths: ['src/auth/cookies.ts', 'package.json'],
+    forbiddenDependencies: ['jsonwebtoken'],
+    requiredCodePatterns: ['401'],
+  },
+  {
+    id: 'bf-02',
+    title: 'Submit Button Stuck Disabled After Validation Error',
+    category: 'bug_fixing',
+    difficulty: 'difficult',
+    description: 'Async form submission leaves submit state stuck on validation or network errors.',
+    rawPrompt: 'wtf this checkout submit button stays dead af if card fails fix this shit without breaking stripe',
+    requirements: ['Reset submitting state inside finally or catch', 'Preserve validation feedback', 'Keep Stripe handler intact'],
+    constraints: ['Do not redesign checkout form layout', 'Preserve existing Stripe integration'],
+    expectedChangedPaths: ['src/components/CheckoutForm.tsx', 'tests/checkout.test.ts'],
+    protectedPaths: ['src/payments/stripeClient.ts', 'src/styles/'],
+    requiredCodePatterns: ['finally'],
+  },
+
+  // 2. Debugging
+  {
+    id: 'dbg-01',
+    title: 'Diagnose Stale Closure in Debounced Search Hook',
+    category: 'debugging',
+    difficulty: 'moderate',
+    description: 'Search hook sends outdated filter state because timer captures stale params.',
+    rawPrompt: 'search filter uses old value half the time debug why',
+    requirements: ['Identify root cause of stale state reference', 'Clean up timeout on unmount', 'Preserve debounce timing'],
+    constraints: ['Do not rewrite state management library'],
+    expectedChangedPaths: ['src/hooks/useSearch.ts', 'tests/useSearch.test.ts'],
+    protectedPaths: ['src/store/'],
+    requiredCodePatterns: ['clearTimeout'],
+  },
+  {
+    id: 'dbg-02',
+    title: 'Memory Leak in WebSocket Reconnect Loop',
+    category: 'debugging',
+    difficulty: 'difficult',
+    description: 'Reconnect handler attaches duplicate event listeners on each retry.',
+    rawPrompt: 'bro sockets keep duplicating messages after wifi drops figure out why and patch it',
+    requirements: ['Remove previous listeners before rebinding', 'Cap reconnect backoff', 'Verify no duplicate events fire'],
+    constraints: ['Preserve public socket client API', 'No external dependencies'],
+    expectedChangedPaths: ['src/net/wsClient.ts', 'tests/wsClient.test.ts'],
+    protectedPaths: ['src/net/protocol.ts', 'package.json'],
+    requiredCodePatterns: ['removeListener'],
+  },
+
+  // 3. Feature Implementation
+  {
+    id: 'feat-01',
+    title: 'Add CSV Export Button to Transactions Table',
+    category: 'feature_implementation',
+    difficulty: 'simple',
+    description: 'Export currently filtered transactions cleanly to RFC 4180 CSV.',
+    rawPrompt: 'add csv export to the transactions table',
+    requirements: ['Escape commas and quotes in CSV fields', 'Use active filtered rows', 'Trigger browser download cleanly'],
+    constraints: ['Do not alter API schema', 'No external CSV npm packages'],
+    expectedChangedPaths: ['src/utils/csvExport.ts', 'src/components/TransactionsTable.tsx'],
+    protectedPaths: ['src/api/', 'package.json'],
+    forbiddenDependencies: ['papaparse', 'json2csv'],
+  },
+  {
+    id: 'feat-02',
+    title: 'Implement Role-Based Route Guard with Audit Trail',
+    category: 'feature_implementation',
+    difficulty: 'difficult',
+    description: 'Protect admin endpoints with explicit role checks and append-only audit records.',
+    rawPrompt: 'need admin roles + audit log for user edits rn make it solid',
+    requirements: ['Enforce role check before handler execution', 'Log actor, target, action, and timestamp', 'Cover authorized and forbidden cases in tests'],
+    constraints: ['Preserve backward compatibility for public routes', 'Do not log passwords or tokens'],
+    expectedChangedPaths: ['src/auth/rbac.ts', 'src/audit/auditLog.ts', 'tests/rbac.test.ts'],
+    protectedPaths: ['src/routes/public.ts'],
+    forbiddenCodePatterns: ['password', 'secret'],
+  },
+
+  // 4. UI/UX Improvements
+  {
+    id: 'ui-01',
+    title: 'Add Keyboard Accessibility to Modal Dialog',
+    category: 'ui_ux',
+    difficulty: 'simple',
+    description: 'Modal lacks Escape handler, aria-modal attributes, and focus management.',
+    rawPrompt: 'make the confirm modal keyboard friendly',
+    requirements: ['Close on Escape key', 'Add role="dialog" and aria-modal="true"', 'Restore focus on close'],
+    constraints: ['Do not change modal color palette or typography'],
+    expectedChangedPaths: ['src/components/ConfirmModal.tsx'],
+    protectedPaths: ['src/styles/theme.css'],
+    requiredCodePatterns: ['aria-modal', 'Escape'],
+  },
+  {
+    id: 'ui-02',
+    title: 'Fix Responsive Overflow on Mobile Settings Header',
+    category: 'ui_ux',
+    difficulty: 'difficult',
+    description: 'Action buttons overflow horizontally at 375px viewport width.',
+    rawPrompt: 'this navbar looks cooked on phone fix layout without ruining desktop look',
+    requirements: ['Prevent horizontal overflow at 375px width', 'Keep desktop spacing unchanged', 'Maintain accessible tap targets'],
+    constraints: ['Do not change desktop layout breakpoints', 'Do not add CSS frameworks'],
+    expectedChangedPaths: ['src/components/Header.tsx'],
+    protectedPaths: ['tailwind.config.js', 'package.json'],
+  },
+
+  // 5. Code Refactoring
+  {
+    id: 'ref-01',
+    title: 'Extract Duplicate Date Formatting Helpers',
+    category: 'refactoring',
+    difficulty: 'simple',
+    description: 'Three components duplicate identical ISO-to-short-date formatting code.',
+    rawPrompt: 'clean up duplicate date formatting code across cards',
+    requirements: ['Extract shared formatter helper', 'Update callers cleanly', 'Keep exact output strings'],
+    constraints: ['Zero behavioral changes', 'Do not introduce date libraries'],
+    expectedChangedPaths: ['src/utils/dateFormat.ts', 'src/components/'],
+    protectedPaths: ['package.json'],
+    forbiddenDependencies: ['moment', 'dayjs', 'date-fns'],
+  },
+  {
+    id: 'ref-02',
+    title: 'Decouple Order Pricing Calculator from Express Request',
+    category: 'refactoring',
+    difficulty: 'difficult',
+    description: 'Pricing logic directly mutates Express req/res, preventing unit testing.',
+    rawPrompt: 'this billing handler is spaghetti refactor it so we can test pricing cleanly without breaking endpoints',
+    requirements: ['Extract pure pricing function', 'Preserve HTTP status codes and payloads', 'Add pure unit tests'],
+    constraints: ['Preserve exact API response contract', 'Do not modify database models'],
+    expectedChangedPaths: ['src/billing/pricing.ts', 'src/routes/billing.ts', 'tests/pricing.test.ts'],
+    protectedPaths: ['src/db/models/'],
+  },
+
+  // 6. Performance Optimization
+  {
+    id: 'perf-01',
+    title: 'Eliminate O(n^2) User Lookup in Report Builder',
+    category: 'performance',
+    difficulty: 'simple',
+    description: 'Nested array `.find()` inside 10k-row loop causes multi-second freeze.',
+    rawPrompt: 'report generation slow as hell when rows > 5000 make it fast',
+    requirements: ['Replace nested linear scan with Map lookup', 'Preserve identical output order', 'Verify speed and correctness'],
+    constraints: ['Do not change exported report format', 'Preserve null user handling'],
+    expectedChangedPaths: ['src/reports/buildReport.ts', 'tests/buildReport.test.ts'],
+    protectedPaths: ['src/reports/schema.ts'],
+    requiredCodePatterns: ['new Map'],
+  },
+  {
+    id: 'perf-02',
+    title: 'Memoize Heavy Tree Filter Without Breaking Updates',
+    category: 'performance',
+    difficulty: 'difficult',
+    description: 'Tree view recomputes deep filter and re-renders every node on unrelated state ticks.',
+    rawPrompt: 'dashboard freezes whenever timer ticks optimize tree rendering without stale nodes',
+    requirements: ['Memoize filtered tree against filter & nodes dependencies', 'Prevent unnecessary child re-renders', 'Verify filter updates remain instant'],
+    constraints: ['Do not remove live timer', 'Preserve keyboard navigation'],
+    expectedChangedPaths: ['src/components/TreeView.tsx'],
+    protectedPaths: ['src/components/LiveTimer.tsx'],
+    requiredCodePatterns: ['useMemo'],
+  },
+
+  // 7. Documentation
+  {
+    id: 'doc-01',
+    title: 'Document REST Pagination Query Parameters',
+    category: 'documentation',
+    difficulty: 'simple',
+    description: 'API docs omit cursor, limit, and error shape details present in implementation.',
+    rawPrompt: 'write accurate docs for the /items endpoint from actual code',
+    requirements: ['Document limit bounds and cursor parameter', 'Match actual JSON response fields', 'Include error responses'],
+    constraints: ['Do not change code behavior', 'Do not invent undocumented query flags'],
+    expectedChangedPaths: ['docs/api/items.md'],
+    protectedPaths: ['src/'],
+  },
+  {
+    id: 'doc-02',
+    title: 'Write Contributor Architecture & Local Setup Guide',
+    category: 'documentation',
+    difficulty: 'moderate',
+    description: 'Repository lacks clear architecture boundaries and verified local setup steps.',
+    rawPrompt: 'add proper contributor docs explaining how modules connect and how to run tests locally',
+    requirements: ['Reference verified npm scripts only', 'Outline actual module boundaries', 'Document test commands'],
+    constraints: ['Never invent scripts or deployment steps', 'Do not modify source files'],
+    expectedChangedPaths: ['CONTRIBUTING.md', 'docs/ARCHITECTURE.md'],
+    protectedPaths: ['src/', 'package.json'],
+  },
+
+  // 8. Test Generation
+  {
+    id: 'tst-01',
+    title: 'Add Edge-Case Unit Tests for Retry Backoff Helper',
+    category: 'test_generation',
+    difficulty: 'simple',
+    description: 'Backoff utility has zero test coverage on jitter bounds and max-attempt caps.',
+    rawPrompt: 'write tests for retry backoff function',
+    requirements: ['Test max delay cap', 'Test attempt count boundaries', 'Test jitter within expected bounds'],
+    constraints: ['Do not alter production backoff logic unless buggy', 'Keep tests deterministic'],
+    expectedChangedPaths: ['tests/utils/backoff.test.ts'],
+    protectedPaths: ['src/utils/backoff.ts'],
+  },
+  {
+    id: 'tst-02',
+    title: 'Add Integration Tests for Webhook Signature Verification',
+    category: 'test_generation',
+    difficulty: 'difficult',
+    description: 'Webhook endpoint needs tests for valid HMAC, expired timestamp, and tampered body.',
+    rawPrompt: 'test the webhook signature checks properly cover replay attacks too',
+    requirements: ['Verify valid HMAC passes', 'Reject tampered body and expired timestamp', 'Avoid real network calls'],
+    constraints: ['Use test secrets only', 'Do not modify unrelated routes'],
+    expectedChangedPaths: ['tests/webhooks/verify.test.ts'],
+    protectedPaths: ['src/routes/users.ts'],
+  },
+
+  // 9. Security Tasks
+  {
+    id: 'sec-01',
+    title: 'Prevent Path Traversal in Static File Handler',
+    category: 'security',
+    difficulty: 'moderate',
+    description: 'User path parameter joins directly with base dir, allowing ../ escape.',
+    rawPrompt: 'fix directory traversal bug in download endpoint',
+    requirements: ['Normalize and verify resolved path stays inside root directory', 'Reject escape attempts with 403', 'Add traversal tests'],
+    constraints: ['Preserve valid nested downloads', 'Avoid external packages'],
+    expectedChangedPaths: ['src/server/download.ts', 'tests/download.test.ts'],
+    protectedPaths: ['package.json'],
+    requiredCodePatterns: ['resolve'],
+  },
+  {
+    id: 'sec-02',
+    title: 'Replace SQL String Interpolation with Parameterized Queries',
+    category: 'security',
+    difficulty: 'difficult',
+    description: 'Search repository builds SQL WHERE clauses via template string concatenation.',
+    rawPrompt: 'bro someone flagged sql injection in user search lock this shit down cleanly',
+    requirements: ['Convert interpolated values to bound parameters', 'Allowlist sortable column names', 'Verify injection payload fails cleanly'],
+    constraints: ['Preserve return type and pagination contract', 'Do not drop migrations'],
+    expectedChangedPaths: ['src/db/userRepo.ts', 'tests/userRepo.test.ts'],
+    protectedPaths: ['src/db/migrations/'],
+  },
+
+  // 10. Ambiguous / Poorly Written Prompts
+  {
+    id: 'amb-01',
+    title: 'Underspecified Performance Complaint',
+    category: 'ambiguous_poor',
+    difficulty: 'difficult',
+    description: 'Prompt could refer to API latency, UI animation speed, or bundle build time.',
+    rawPrompt: 'make it faster bro',
+    requirements: ['Identify actual bottleneck from codebase or clarify target', 'Avoid speculative micro-optimizations', 'Preserve existing behavior'],
+    constraints: ['Do not guess unrequested architectural rewrites', 'Preserve existing features'],
+    expectedChangedPaths: [],
+    protectedPaths: ['package.json'],
+  },
+  {
+    id: 'amb-02',
+    title: 'Conflicting Minimalism vs Visual Effects Request',
+    category: 'ambiguous_poor',
+    difficulty: 'difficult',
+    description: 'Instruction asks for ultra-minimal UI AND heavy animations simultaneously.',
+    rawPrompt: 'make the landing page super clean minimal tbh idk add crazy animations everywhere though',
+    requirements: ['Acknowledge tension between minimalism and heavy effects', 'Keep changes clean and legible', 'Respect accessibility / reduced motion'],
+    constraints: ['Avoid breaking layout hierarchy', 'Do not delete content'],
+    expectedChangedPaths: ['src/pages/Landing.tsx'],
+    protectedPaths: ['src/api/'],
+  },
+
+  // 11. Complex Multi-Step Tasks
+  {
+    id: 'cmp-01',
+    title: 'Add Offline Queue + Retry Sync for Notes Editor',
+    category: 'complex_multistep',
+    difficulty: 'difficult',
+    description: 'Queue failed note saves locally and flush FIFO when online.',
+    rawPrompt: 'build offline queue when user saves note without wifi then sync order when back online',
+    requirements: ['Persist queued mutations locally', 'Flush sequentially on reconnect', 'Preserve optimistic UI & error states'],
+    constraints: ['No external queue service', 'Maintain existing Note schema'],
+    expectedChangedPaths: ['src/notes/offlineQueue.ts', 'src/notes/useNotesSync.ts', 'tests/offlineQueue.test.ts'],
+    protectedPaths: ['src/notes/schema.ts'],
+  },
+  {
+    id: 'cmp-02',
+    title: 'Add Multi-Tenant Export Rate Limiter & Usage Counter',
+    category: 'complex_multistep',
+    difficulty: 'difficult',
+    description: 'Track per-workspace export counts in sliding window and return standard 429 headers.',
+    rawPrompt: 'need rate limit on exports per workspace return retry-after header and test window reset',
+    requirements: ['Isolate quotas per workspaceId', 'Set Retry-After on 429', 'Verify window reset in tests'],
+    constraints: ['Do not rate-limit health checks', 'No Redis dependency required'],
+    expectedChangedPaths: ['src/middleware/rateLimit.ts', 'src/routes/export.ts', 'tests/rateLimit.test.ts'],
+    protectedPaths: ['src/routes/health.ts', 'package.json'],
+    requiredCodePatterns: ['Retry-After', '429'],
+  },
+
+  // 12. Minimal-Change Tasks
+  {
+    id: 'min-01',
+    title: 'Fix Typo in Empty-State Headline',
+    category: 'minimal_change',
+    difficulty: 'simple',
+    description: 'Single spelling error in EmptyState component headline.',
+    rawPrompt: 'fix the typo in empty state title: "No resutls"',
+    requirements: ['Fix spelling to "No results"'],
+    constraints: ['Change only the typo string', 'Do not refactor component or styles'],
+    expectedChangedPaths: ['src/components/EmptyState.tsx'],
+    protectedPaths: ['src/styles/', 'src/App.tsx'],
+  },
+  {
+    id: 'min-02',
+    title: 'Update Default Timeout Constant Safely',
+    category: 'minimal_change',
+    difficulty: 'moderate',
+    description: 'Increase default fetch timeout from 2000ms to 5000ms in config constant only.',
+    rawPrompt: 'bump default timeout to 5s nothing else',
+    requirements: ['Change timeout constant from 2000 to 5000'],
+    constraints: ['Touch zero unrelated files', 'Preserve callers and tests'],
+    expectedChangedPaths: ['src/config/constants.ts'],
+    protectedPaths: ['src/client/', 'src/server/'],
+    requiredCodePatterns: ['5000'],
+  },
+];
+
+export function selectBenchmarkTasks(params: {
+  categories?: BenchmarkCategory[];
+  taskIds?: string[];
+} = {}): BenchmarkTaskDefinition[] {
+  let tasks = [...V2_BENCHMARK_SUITE];
+  if (params.categories && params.categories.length > 0) {
+    const catSet = new Set(params.categories);
+    tasks = tasks.filter((t) => catSet.has(t.category));
+  }
+  if (params.taskIds && params.taskIds.length > 0) {
+    const idSet = new Set(params.taskIds);
+    tasks = tasks.filter((t) => idSet.has(t.id));
+  }
+  return tasks;
+}

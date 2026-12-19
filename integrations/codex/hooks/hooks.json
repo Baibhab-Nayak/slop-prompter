@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"./scripts/user-prompt-submit.mjs\"",
+            "timeout": 10,
+            "statusMessage": "Slop Prompter analyzing prompt locally"
+          }
+        ]
+      }
+    ]
+  }
+}

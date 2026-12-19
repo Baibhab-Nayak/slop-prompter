@@ -4,6 +4,26 @@ All notable changes to **Slop Prompter** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-19 *(In Preparation on `v2-development`)*
+
+Major V2 expansion transforming Slop Prompter into an automatic, local-first prompt enhancement layer with centralized configuration, transparency monitoring, and controlled A/B benchmarking across **Google Antigravity**, **Claude Code**, and **OpenAI Codex**.
+
+### Added
+- **Shared Local Runtime (`src/runtime/`):** Loopback-only HTTP daemon (`127.0.0.1:4318`) with Bearer auth, `Host`/`Origin` anti-DNS-rebinding guards, timeout budgets, and idempotent turn deduplication.
+- **Native Platform Integrations (`src/integrations/`, `.claude-plugin/`, `integrations/`):**
+  - **Google Antigravity:** Native `PreInvocation` `hooks.json` + plugin manifest emitting strict camelCase `injectSteps`.
+  - **Claude Code:** `UserPromptSubmit` hook emitting nested `hookSpecificOutput.additionalContext` with factual tone.
+  - **OpenAI Codex:** `UserPromptSubmit` hook (`~/.codex/hooks.json`) + optional `AGENTS.md` snippet with `exit 0` fail-open handling.
+- **V2 Intelligence & Context (`src/engine/v2/`, `src/context/`):** Adaptive Enhancement (`minimal`, `focused`, `detailed`, `clarification_required`), bounded secret-safe `ProjectAwarenessScanner`, Don't Break My Shit 2.0 preferences, and budgeted `injectionManager`.
+- **Universal Installer & CLI (`src/installer/`, `src/cli/`):** `detect`, `install`, `start`, `stop`, `restart`, `status`, `health`, `enable`, `disable`, `verify`, `update` (with rollback), and 3-scope `uninstall` (with root/`homedir()` deletion guards).
+- **Centralized Control Center (`src/config/`, `ControlCenterModal.tsx`):** 4-tier precedence (`Defaults < Global < Platform < Project .slop-prompter.json < Session < Prompt`), automatic V1→V2 migration, backup/restore/reset, and live import diff preview.
+- **Transparency & Monitoring (`MonitoringModal.tsx`, `transparencyBuilder.ts`, `healthMonitor.ts`):** `PromptProcessingRecord` with field provenance, deterministic decision explanations, Slop Score factor explainability, 6-state integration health + adapter probes, searchable privacy-gated activity history, and secret-redacted diagnostic reports.
+- **Slop Prompter Benchmark V2 (`src/benchmark/`, `BenchmarkPage.tsx`):** Top-level Benchmark dashboard comparing Baseline (A) vs Adapter-Enhanced (B) across 24 tasks in 12 categories with weighted 0–100 scoring, equivalence verification, failed-run preservation, and **PDF / JSON / CSV** shareable reports.
+- **Branding & Release Docs:** `public/logo.svg`, `public/social-preview.svg`, and comprehensive V2 guides under `docs/v2/`.
+
+### Changed
+- Extended `HeaderBar.tsx`, `SettingsDrawer.tsx`, `useRuntimeBridge.ts`, and `App.tsx` while keeping standalone V1 Composer mode intact offline.
+
 ## [1.0.0] - 2026-12-19
 
 First public release of **Slop Prompter** — a 100% local, deterministic prompt engineering utility for AI coding agents (**Google Antigravity**, **Claude Code**, **OpenAI Codex**).
