@@ -1,0 +1,961 @@
+[
+  {
+    "id": "vag-01",
+    "originalInput": "make it better",
+    "category": "extremely_vague",
+    "expectedPrimaryIntent": "Improve quality or usability of target code/UI",
+    "explicitRequirements": ["make it better"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Triggers Zero-Context discovery and surfaces ambiguity candidates"
+  },
+  {
+    "id": "vag-02",
+    "originalInput": "do something cool with the homepage",
+    "category": "extremely_vague",
+    "expectedPrimaryIntent": "Enhance the homepage experience",
+    "explicitRequirements": ["homepage"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Flags missing design direction and provides safe homepage assumptions"
+  },
+  {
+    "id": "vag-03",
+    "originalInput": "fix my stuff pls",
+    "category": "extremely_vague",
+    "expectedPrimaryIntent": "Diagnose and fix unspecified issue",
+    "explicitRequirements": ["fix"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Flags unresolved target and asks for clarification or workspace inspection"
+  },
+  {
+    "id": "vag-04",
+    "originalInput": "build me something useful for devs",
+    "category": "extremely_vague",
+    "expectedPrimaryIntent": "Create a developer utility",
+    "explicitRequirements": ["developer"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Surfaces deliverable options via What Did You Mean without inventing specs"
+  },
+  {
+    "id": "vag-05",
+    "originalInput": "improve everything",
+    "category": "extremely_vague",
+    "expectedPrimaryIntent": "Improve target system quality",
+    "explicitRequirements": ["improve"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Marks needs_clarification due to unbounded scope"
+  },
+  {
+    "id": "vag-06",
+    "originalInput": "make this app feel nicer",
+    "category": "extremely_vague",
+    "expectedPrimaryIntent": "Improve application UX and visual feel",
+    "explicitRequirements": ["app"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Expands UX/usability defaults while keeping assumptions adjustable"
+  },
+  {
+    "id": "vag-07",
+    "originalInput": "idk just clean up the whole thing",
+    "category": "extremely_vague",
+    "expectedPrimaryIntent": "Refactor and clean up codebase",
+    "explicitRequirements": ["clean up"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Classifies refactoring and enforces inspect-before-edit discipline"
+  },
+
+  {
+    "id": "sht-01",
+    "originalInput": "fix login",
+    "category": "short_incomplete",
+    "expectedPrimaryIntent": "Diagnose and fix login functionality",
+    "explicitRequirements": ["login"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Expands debugging steps and offers auth ambiguity candidates"
+  },
+  {
+    "id": "sht-02",
+    "originalInput": "add dark mode",
+    "category": "short_incomplete",
+    "expectedPrimaryIntent": "Implement dark mode support",
+    "explicitRequirements": ["dark mode"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Produces clear UI feature instructions with workspace inspection"
+  },
+  {
+    "id": "sht-03",
+    "originalInput": "export csv",
+    "category": "short_incomplete",
+    "expectedPrimaryIntent": "Add CSV export capability",
+    "explicitRequirements": ["export", "csv"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Expands feature requirements and boundary verification"
+  },
+  {
+    "id": "sht-04",
+    "originalInput": "deploy docker",
+    "category": "short_incomplete",
+    "expectedPrimaryIntent": "Set up or execute Docker deployment",
+    "explicitRequirements": ["docker"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Inspects existing configuration before suggesting container changes"
+  },
+  {
+    "id": "sht-05",
+    "originalInput": "add search bar",
+    "category": "short_incomplete",
+    "expectedPrimaryIntent": "Implement a search bar component",
+    "explicitRequirements": ["search bar"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Adds UI interaction and accessibility verification"
+  },
+  {
+    "id": "sht-06",
+    "originalInput": "write tests",
+    "category": "short_incomplete",
+    "expectedPrimaryIntent": "Add automated tests",
+    "explicitRequirements": ["tests"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Instructs inspecting existing test runner and covering edge cases"
+  },
+  {
+    "id": "sht-07",
+    "originalInput": "mobile nav broken",
+    "category": "short_incomplete",
+    "expectedPrimaryIntent": "Fix mobile navigation layout/behaviour",
+    "explicitRequirements": ["mobile", "nav"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Combines debugging and responsive UI checks"
+  },
+
+  {
+    "id": "slg-01",
+    "originalInput": "bro make this website look absolutely insane",
+    "category": "slang_heavy",
+    "expectedPrimaryIntent": "Elevate website visual quality and polish",
+    "explicitRequirements": ["website", "visual"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Strips 'bro', interprets 'insane' as ambitious visual polish"
+  },
+  {
+    "id": "slg-02",
+    "originalInput": "this UI is fire",
+    "category": "slang_heavy",
+    "expectedPrimaryIntent": "Acknowledge praise and preserve existing UI quality",
+    "explicitRequirements": ["ui"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Recognizes declarative praise rather than requesting a redesign"
+  },
+  {
+    "id": "slg-03",
+    "originalInput": "ngl dashboard cards look super mid rn",
+    "category": "slang_heavy",
+    "expectedPrimaryIntent": "Improve dashboard card visual quality",
+    "explicitRequirements": ["dashboard", "cards"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Translates 'ngl', 'mid', 'rn' into UI/UX improvement brief"
+  },
+  {
+    "id": "slg-04",
+    "originalInput": "auth is cooked rn pls fix asap",
+    "category": "slang_heavy",
+    "expectedPrimaryIntent": "Fix broken authentication urgently",
+    "explicitRequirements": ["authentication"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Interprets 'cooked' as broken and prioritizes debugging"
+  },
+  {
+    "id": "slg-05",
+    "originalInput": "make this landing page goated fr",
+    "category": "slang_heavy",
+    "expectedPrimaryIntent": "Build or upgrade landing page to high-craft quality",
+    "explicitRequirements": ["landing page"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Expands landing page structure and typography without inventing brand copy"
+  },
+  {
+    "id": "slg-06",
+    "originalInput": "lowkey clean up this spaghetti utils file",
+    "category": "slang_heavy",
+    "expectedPrimaryIntent": "Conservatively refactor tangled utility code",
+    "explicitRequirements": ["utils"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Interprets 'lowkey' as conservative and 'spaghetti' as refactoring target"
+  },
+  {
+    "id": "slg-07",
+    "originalInput": "make the table filter snappy af",
+    "category": "slang_heavy",
+    "expectedPrimaryIntent": "Improve responsiveness and latency of table filtering",
+    "explicitRequirements": ["table", "filter"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Translates 'snappy af' into performance optimization target"
+  },
+
+  {
+    "id": "prf-01",
+    "originalInput": "THIS FUCKING BUTTON DOESN'T WORK",
+    "category": "profanity_heavy",
+    "expectedPrimaryIntent": "Debug and fix non-working button",
+    "explicitRequirements": ["button"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Extracts localized debugging target 'button' without expanding scope"
+  },
+  {
+    "id": "prf-02",
+    "originalInput": "MAKE THIS WEBSITE LOOK COOL AS FUCK",
+    "category": "profanity_heavy",
+    "expectedPrimaryIntent": "Significantly improve website visual design",
+    "explicitRequirements": ["website"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Recognizes positive emphasis without flagging anger/frustration"
+  },
+  {
+    "id": "prf-03",
+    "originalInput": "wtf is this design fix this shit",
+    "category": "profanity_heavy",
+    "expectedPrimaryIntent": "Inspect and fix UI design defects",
+    "explicitRequirements": ["design"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Classifies UI/UX defect fix and preserves target 'design'"
+  },
+  {
+    "id": "prf-04",
+    "originalInput": "don't touch the fucking backend just fix the frontend",
+    "category": "profanity_heavy",
+    "expectedPrimaryIntent": "Fix frontend issues without modifying backend",
+    "explicitRequirements": ["frontend"],
+    "explicitConstraints": ["backend"],
+    "expectedBehaviour": "Preserves backend restriction while scoping fix to frontend"
+  },
+  {
+    "id": "prf-05",
+    "originalInput": "this code is fucking broken fix it without destroying everything else",
+    "category": "profanity_heavy",
+    "expectedPrimaryIntent": "Debug broken code while preserving unrelated functionality",
+    "explicitRequirements": ["code"],
+    "explicitConstraints": ["unrelated"],
+    "expectedBehaviour": "Enforces preservation guardrails and localized debugging"
+  },
+  {
+    "id": "prf-06",
+    "originalInput": "this api returns 500 bullshit every time i submit the form",
+    "category": "profanity_heavy",
+    "expectedPrimaryIntent": "Debug 500 error on form submission API",
+    "explicitRequirements": ["api", "500", "form"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Focuses on API/form error path without losing technical error detail"
+  },
+  {
+    "id": "prf-07",
+    "originalInput": "build some crazy shit for my portfolio",
+    "category": "profanity_heavy",
+    "expectedPrimaryIntent": "Build an ambitious portfolio project",
+    "explicitRequirements": ["portfolio"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Avoids inventing user bio/projects while offering ambitious options"
+  },
+
+  {
+    "id": "fru-01",
+    "originalInput": "users keep getting logged out randomly every 5 minutes and i've tried everything, nothing works",
+    "category": "frustrated_broken",
+    "expectedPrimaryIntent": "Diagnose and fix unexpected user session logouts",
+    "explicitRequirements": ["logged out", "5 minutes"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Detects frustration without profanity and offers auth/session debugging steps"
+  },
+  {
+    "id": "fru-02",
+    "originalInput": "why does the build keep failing on windows?? worked yesterday now everything is red",
+    "category": "frustrated_broken",
+    "expectedPrimaryIntent": "Diagnose and resolve Windows build failure",
+    "explicitRequirements": ["build", "windows"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Inspects recent build configuration and environment compatibility"
+  },
+  {
+    "id": "fru-03",
+    "originalInput": "oh great, the payment webhook crashed prod again",
+    "category": "frustrated_broken",
+    "expectedPrimaryIntent": "Investigate and fix production payment webhook crash",
+    "explicitRequirements": ["payment", "webhook"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Detects sarcasm + production urgency without misclassifying as praise"
+  },
+  {
+    "id": "fru-04",
+    "originalInput": "table freezes the entire browser tab whenever i type one letter in search",
+    "category": "frustrated_broken",
+    "expectedPrimaryIntent": "Fix UI freeze/performance bottleneck during table search",
+    "explicitRequirements": ["table", "search"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Combines debugging and performance optimization"
+  },
+  {
+    "id": "fru-05",
+    "originalInput": "my state resets back to empty on page refresh and i'm losing my mind",
+    "category": "frustrated_broken",
+    "expectedPrimaryIntent": "Persist state across page refreshes",
+    "explicitRequirements": ["state", "page refresh"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Identifies persistence defect and verification on reload"
+  },
+  {
+    "id": "fru-06",
+    "originalInput": "modal won't close when pressing escape or clicking outside, so annoying",
+    "category": "frustrated_broken",
+    "expectedPrimaryIntent": "Fix modal dismissal on Escape and backdrop click",
+    "explicitRequirements": ["modal", "escape"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Produces clear accessibility/interaction bugfix steps"
+  },
+  {
+    "id": "fru-07",
+    "originalInput": "tests pass locally and then blow up in ci every single time",
+    "category": "frustrated_broken",
+    "expectedPrimaryIntent": "Diagnose and fix CI-only test failures",
+    "explicitRequirements": ["tests", "ci"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Guides environment/timing/isolation investigation"
+  },
+
+  {
+    "id": "tec-01",
+    "originalInput": "Refactor src/auth/jwt.ts to rotate refresh tokens using Redis without breaking existing Express middleware.",
+    "category": "technical_programming",
+    "expectedPrimaryIntent": "Refactor JWT refresh token rotation with Redis",
+    "explicitRequirements": ["src/auth/jwt.ts", "refresh tokens", "redis"],
+    "explicitConstraints": ["express middleware"],
+    "expectedBehaviour": "Preserves file path, Redis, and Express middleware constraint"
+  },
+  {
+    "id": "tec-02",
+    "originalInput": "Implement an LRU cache class in TypeScript with O(1) get and put and unit tests.",
+    "category": "technical_programming",
+    "expectedPrimaryIntent": "Implement O(1) LRU cache in TypeScript with tests",
+    "explicitRequirements": ["lru cache", "typescript", "unit tests"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves TypeScript and O(1) complexity requirement"
+  },
+  {
+    "id": "tec-03",
+    "originalInput": "Write a Python CLI parser using argparse that validates CSV headers and exits non-zero on missing columns.",
+    "category": "technical_programming",
+    "expectedPrimaryIntent": "Build Python CLI CSV header validator",
+    "explicitRequirements": ["python", "argparse", "csv"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves Python, argparse, and exit-code behaviour"
+  },
+  {
+    "id": "tec-04",
+    "originalInput": "Add rate limiting middleware to FastAPI /login endpoint: 5 requests per minute per IP.",
+    "category": "technical_programming",
+    "expectedPrimaryIntent": "Add IP rate limiting to FastAPI /login",
+    "explicitRequirements": ["fastapi", "/login", "5 requests per minute"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves FastAPI, endpoint, and exact threshold"
+  },
+  {
+    "id": "tec-05",
+    "originalInput": "Convert callback-based file loader in src/io/loader.js to async/await with proper error propagation.",
+    "category": "technical_programming",
+    "expectedPrimaryIntent": "Migrate loader.js from callbacks to async/await",
+    "explicitRequirements": ["src/io/loader.js", "async/await"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves file target and error-propagation requirement"
+  },
+  {
+    "id": "tec-06",
+    "originalInput": "Optimize SQL query on orders(customer_id, created_at) to eliminate full table scan in PostgreSQL.",
+    "category": "technical_programming",
+    "expectedPrimaryIntent": "Optimize PostgreSQL orders query",
+    "explicitRequirements": ["sql", "orders", "postgresql"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Focuses on indexing/query plan without unrelated schema rewrites"
+  },
+  {
+    "id": "tec-07",
+    "originalInput": "Create a WebSocket reconnect hook in React that uses exponential backoff capped at 30s.",
+    "category": "technical_programming",
+    "expectedPrimaryIntent": "Build React WebSocket reconnect hook with backoff",
+    "explicitRequirements": ["websocket", "react", "exponential backoff", "30s"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves React, WebSocket, and 30s cap"
+  },
+
+  {
+    "id": "web-01",
+    "originalInput": "Make me a portfolio website.",
+    "category": "website_ui_ux",
+    "expectedPrimaryIntent": "Build a portfolio website",
+    "explicitRequirements": ["portfolio"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Expands layout/navigation/showcase while forbidding invented personal history"
+  },
+  {
+    "id": "web-02",
+    "originalInput": "make my website look more professional and add animations",
+    "category": "website_ui_ux",
+    "expectedPrimaryIntent": "Improve website visual design and add animations",
+    "explicitRequirements": ["website", "professional", "animations"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Captures both primary design improvement and secondary animation goal"
+  },
+  {
+    "id": "web-03",
+    "originalInput": "build me a crazy futuristic dashboard",
+    "category": "website_ui_ux",
+    "expectedPrimaryIntent": "Design and build a futuristic dashboard UI",
+    "explicitRequirements": ["dashboard"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Expands dashboard layout, data presentation, interactions, and responsiveness"
+  },
+  {
+    "id": "web-04",
+    "originalInput": "dashboard cards overlap on mobile and text gets cut off",
+    "category": "website_ui_ux",
+    "expectedPrimaryIntent": "Fix responsive mobile card overlap and text clipping",
+    "explicitRequirements": ["dashboard", "cards", "mobile"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Focuses on responsive grid/wrapping without desktop regressions"
+  },
+  {
+    "id": "web-05",
+    "originalInput": "improve accessibility on our checkout form for screen readers and keyboard users",
+    "category": "website_ui_ux",
+    "expectedPrimaryIntent": "Improve checkout form accessibility",
+    "explicitRequirements": ["checkout form", "screen readers", "keyboard"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Adds semantic labels, focus indicators, and ARIA verification"
+  },
+  {
+    "id": "web-06",
+    "originalInput": "make teh websit responsiv and fix navgation spacing plz",
+    "category": "website_ui_ux",
+    "expectedPrimaryIntent": "Make website responsive and fix navigation spacing",
+    "explicitRequirements": ["website", "responsive", "navigation"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Fixes typos cleanly and generates responsive web instructions"
+  },
+  {
+    "id": "web-07",
+    "originalInput": "build a SaaS pricing page with monthly/annual toggle and FAQ accordion",
+    "category": "website_ui_ux",
+    "expectedPrimaryIntent": "Build SaaS pricing page with toggle and FAQ accordion",
+    "explicitRequirements": ["pricing page", "toggle", "faq"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Covers interactive state, keyboard accessibility, and responsive tiers"
+  },
+
+  {
+    "id": "dbg-01",
+    "originalInput": "Fix this error.",
+    "category": "debugging",
+    "expectedPrimaryIntent": "Diagnose and fix error",
+    "explicitRequirements": ["error"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Adds root-cause inspection and flags missing error details"
+  },
+  {
+    "id": "dbg-02",
+    "originalInput": "Cannot read properties of undefined (reading 'map') in UserList.tsx after empty search",
+    "category": "debugging",
+    "expectedPrimaryIntent": "Fix undefined.map crash in UserList.tsx",
+    "explicitRequirements": ["UserList.tsx", "undefined"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves exact file name and error symptom"
+  },
+  {
+    "id": "dbg-03",
+    "originalInput": "CORS error when frontend calls POST /api/upload from localhost:5173",
+    "category": "debugging",
+    "expectedPrimaryIntent": "Resolve CORS failure on POST /api/upload",
+    "explicitRequirements": ["cors", "/api/upload", "localhost:5173"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Guides inspection of CORS headers and preflight handling"
+  },
+  {
+    "id": "dbg-04",
+    "originalInput": "memory leak in worker process after processing ~10k jobs",
+    "category": "debugging",
+    "expectedPrimaryIntent": "Find and fix memory leak in worker process",
+    "explicitRequirements": ["memory leak", "worker"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Combines debugging and memory profiling checks"
+  },
+  {
+    "id": "dbg-05",
+    "originalInput": "infinite re-render loop in useEffect when updating filter state",
+    "category": "debugging",
+    "expectedPrimaryIntent": "Fix infinite useEffect re-render loop",
+    "explicitRequirements": ["useEffect", "filter"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Guides dependency array and state update inspection"
+  },
+  {
+    "id": "dbg-06",
+    "originalInput": "race condition when two users edit the same document simultaneously",
+    "category": "debugging",
+    "expectedPrimaryIntent": "Resolve concurrent document edit race condition",
+    "explicitRequirements": ["race condition", "document"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Addresses concurrency, locking/versioning, and edge-case tests"
+  },
+  {
+    "id": "dbg-07",
+    "originalInput": "images fail to load in production build even though they work in dev",
+    "category": "debugging",
+    "expectedPrimaryIntent": "Fix broken image asset paths in production build",
+    "explicitRequirements": ["images", "production build"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Inspects bundler asset resolution and public/relative paths"
+  },
+
+  {
+    "id": "rob-01",
+    "originalInput": "Help me build a robot.",
+    "category": "robotics_embedded",
+    "expectedPrimaryIntent": "Design a robotics system architecture",
+    "explicitRequirements": ["robot"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Expands mechanical, electronics, control, power, and safety sections"
+  },
+  {
+    "id": "rob-02",
+    "originalInput": "esp32 i2c imu sensor firmware freezes inside interrupt handler",
+    "category": "robotics_embedded",
+    "expectedPrimaryIntent": "Fix ESP32 I2C IMU freeze inside ISR",
+    "explicitRequirements": ["esp32", "i2c", "imu", "interrupt"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves hardware constraints and flags non-blocking ISR rules"
+  },
+  {
+    "id": "rob-03",
+    "originalInput": "ros2 pid controller oscillates wildly on differential drive wheel odometry",
+    "category": "robotics_embedded",
+    "expectedPrimaryIntent": "Stabilize ROS2 PID control loop on wheel odometry",
+    "explicitRequirements": ["ros2", "pid", "odometry"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Expands control loop, SI units, clamping, and safety bounds"
+  },
+  {
+    "id": "rob-04",
+    "originalInput": "stm32 uart dma buffer drops packets above 115200 baud",
+    "category": "robotics_embedded",
+    "expectedPrimaryIntent": "Fix STM32 UART DMA packet loss at high baud",
+    "explicitRequirements": ["stm32", "uart", "dma", "115200"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves MCU/protocol parameters and timing analysis"
+  },
+  {
+    "id": "rob-05",
+    "originalInput": "design power distribution board for 24v lidar and 12v servo actuators with e-stop",
+    "category": "robotics_embedded",
+    "expectedPrimaryIntent": "Design 24V/12V robotics power distribution with emergency stop",
+    "explicitRequirements": ["24v", "lidar", "12v", "servo", "e-stop"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Covers voltage rails, current budgets, protection, and safety"
+  },
+  {
+    "id": "rob-06",
+    "originalInput": "gazebo urdf model tips over on spawn because inertia matrix looks wrong",
+    "category": "robotics_embedded",
+    "expectedPrimaryIntent": "Fix URDF inertia parameters causing Gazebo instability",
+    "explicitRequirements": ["gazebo", "urdf", "inertia"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Focuses on URDF physics, units, and simulation verification"
+  },
+  {
+    "id": "rob-07",
+    "originalInput": "arduino stepper motor misses steps under load with pwm driver",
+    "category": "robotics_embedded",
+    "expectedPrimaryIntent": "Diagnose and fix missed steps on Arduino stepper driver",
+    "explicitRequirements": ["arduino", "stepper", "pwm"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Covers timing, acceleration ramps, current limits, and hardware checks"
+  },
+
+  {
+    "id": "cmp-01",
+    "originalInput": "Build a multi-tenant SaaS billing dashboard in React and TypeScript with Stripe webhook sync, role-based access control, audit logs, and CSV export without breaking existing user auth.",
+    "category": "complex_multi_requirement",
+    "expectedPrimaryIntent": "Build multi-tenant billing dashboard with RBAC, webhooks, audit logs, CSV",
+    "explicitRequirements": ["react", "typescript", "stripe", "rbac", "audit logs", "csv"],
+    "explicitConstraints": ["user auth"],
+    "expectedBehaviour": "Preserves all technical subsystems and auth preservation constraint"
+  },
+  {
+    "id": "cmp-02",
+    "originalInput": "Migrate REST endpoints in src/api/v1/ to strict Zod validation, return standardized RFC 7807 error payloads, add request ID logging, and maintain backwards-compatible response shapes for 200 responses.",
+    "category": "complex_multi_requirement",
+    "expectedPrimaryIntent": "Add Zod validation, RFC 7807 errors, and request IDs to v1 REST API",
+    "explicitRequirements": ["src/api/v1/", "zod", "rfc 7807", "request id"],
+    "explicitConstraints": ["200 responses"],
+    "expectedBehaviour": "Preserves API path, validation library, error standard, and compatibility"
+  },
+  {
+    "id": "cmp-03",
+    "originalInput": "Create an offline-first notes app using IndexedDB with full-text search, keyboard shortcuts, markdown preview, and JSON import/export.",
+    "category": "complex_multi_requirement",
+    "expectedPrimaryIntent": "Build offline-first IndexedDB notes application",
+    "explicitRequirements": ["indexeddb", "search", "keyboard shortcuts", "markdown", "json"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Captures storage, search, UI interactions, and export checks"
+  },
+  {
+    "id": "cmp-04",
+    "originalInput": "Build a CI pipeline with GitHub Actions that runs ESLint, Vitest unit tests, Playwright smoke checks, and uploads coverage artifacts only on main.",
+    "category": "complex_multi_requirement",
+    "expectedPrimaryIntent": "Configure GitHub Actions CI pipeline for lint, tests, and coverage",
+    "explicitRequirements": ["github actions", "eslint", "vitest", "playwright"],
+    "explicitConstraints": ["main"],
+    "expectedBehaviour": "Preserves all tooling names and branch condition"
+  },
+  {
+    "id": "cmp-05",
+    "originalInput": "Optimize the 5k-row analytics table filtering, fix sticky header misalignment on Safari, and add column visibility persistence in localStorage without adding external dependencies.",
+    "category": "complex_multi_requirement",
+    "expectedPrimaryIntent": "Optimize table filtering, fix Safari header, persist column visibility",
+    "explicitRequirements": ["5k-row", "safari", "localstorage"],
+    "explicitConstraints": ["external dependencies"],
+    "expectedBehaviour": "Preserves performance, browser fix, storage, and zero-dependency constraint"
+  },
+  {
+    "id": "cmp-06",
+    "originalInput": "Design a telemetry ingestion service in Go reading from Kafka, batching inserts into PostgreSQL every 500ms, with graceful shutdown and Prometheus metrics.",
+    "category": "complex_multi_requirement",
+    "expectedPrimaryIntent": "Build Go Kafka-to-PostgreSQL telemetry ingestion service",
+    "explicitRequirements": ["go", "kafka", "postgresql", "500ms", "prometheus"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves Go, Kafka, Postgres, timing, shutdown, and metrics"
+  },
+  {
+    "id": "cmp-07",
+    "originalInput": "Add two-factor authentication (TOTP) with backup recovery codes, rate-limited verification, and QR setup modal while keeping existing password login intact.",
+    "category": "complex_multi_requirement",
+    "expectedPrimaryIntent": "Implement TOTP two-factor authentication with recovery codes",
+    "explicitRequirements": ["totp", "recovery codes", "rate-limited", "qr"],
+    "explicitConstraints": ["password login"],
+    "expectedBehaviour": "Preserves security requirements and existing login flow"
+  },
+
+  {
+    "id": "con-01",
+    "originalInput": "Make the website minimal, but add lots of animations and visual effects.",
+    "category": "contradictory",
+    "expectedPrimaryIntent": "Balance minimal website aesthetic with animations/effects",
+    "explicitRequirements": ["website", "minimal", "animations"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Flags design conflict instead of silently picking one side"
+  },
+  {
+    "id": "con-02",
+    "originalInput": "Rewrite the entire project from scratch. Don't break anything that already works.",
+    "category": "contradictory",
+    "expectedPrimaryIntent": "Reconcile full rewrite request with non-regression preservation",
+    "explicitRequirements": ["rewrite"],
+    "explicitConstraints": ["already works"],
+    "expectedBehaviour": "Detects rewrite vs preservation contradiction and sets needs_clarification"
+  },
+  {
+    "id": "con-03",
+    "originalInput": "Add smooth animations to the hero section. Don't use animations.",
+    "category": "contradictory",
+    "expectedPrimaryIntent": "Resolve explicit contradiction on using animations",
+    "explicitRequirements": ["hero"],
+    "explicitConstraints": ["animations"],
+    "expectedBehaviour": "Flags explicit conflict and prevents template animation bloat"
+  },
+  {
+    "id": "con-04",
+    "originalInput": "Make the prompt super short and give me an exhaustive 20-section enterprise specification.",
+    "category": "contradictory",
+    "expectedPrimaryIntent": "Resolve conflicting brevity vs exhaustive detail requests",
+    "explicitRequirements": ["short", "exhaustive"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves user input without crashing"
+  },
+  {
+    "id": "con-05",
+    "originalInput": "Delete all legacy routes and keep every existing API endpoint working identically.",
+    "category": "contradictory",
+    "expectedPrimaryIntent": "Reconcile deleting routes with preserving endpoints",
+    "explicitRequirements": ["legacy routes"],
+    "explicitConstraints": ["existing api"],
+    "expectedBehaviour": "Flags scope/preservation tension"
+  },
+  {
+    "id": "con-06",
+    "originalInput": "Use zero JavaScript on the client and build a rich real-time drag-and-drop canvas editor.",
+    "category": "contradictory",
+    "expectedPrimaryIntent": "Build interactive editor with zero client JavaScript constraint",
+    "explicitRequirements": ["drag-and-drop"],
+    "explicitConstraints": ["zero javascript"],
+    "expectedBehaviour": "Preserves constraint while surfacing feasibility tension"
+  },
+  {
+    "id": "con-07",
+    "originalInput": "Don't change any files in src/ and fix the bug inside src/app.ts.",
+    "category": "contradictory",
+    "expectedPrimaryIntent": "Fix src/app.ts bug under conflicting file restriction",
+    "explicitRequirements": ["src/app.ts"],
+    "explicitConstraints": ["src/"],
+    "expectedBehaviour": "Preserves file target and restriction clearly"
+  },
+
+  {
+    "id": "rst-01",
+    "originalInput": "Improve the frontend. Do not touch the backend.",
+    "category": "explicit_restrictions",
+    "expectedPrimaryIntent": "Improve frontend while leaving backend untouched",
+    "explicitRequirements": ["frontend"],
+    "explicitConstraints": ["backend"],
+    "expectedBehaviour": "Removes any unauthorized backend instructions and preserves restriction"
+  },
+  {
+    "id": "rst-02",
+    "originalInput": "Improve the website layout. Don't use animations.",
+    "category": "explicit_restrictions",
+    "expectedPrimaryIntent": "Improve website layout without animations",
+    "explicitRequirements": ["website layout"],
+    "explicitConstraints": ["animations"],
+    "expectedBehaviour": "Strips default animation suggestions from templates"
+  },
+  {
+    "id": "rst-03",
+    "originalInput": "Fix table filtering speed without adding new npm packages or changing the public props API.",
+    "category": "explicit_restrictions",
+    "expectedPrimaryIntent": "Optimize table filtering under dependency and API constraints",
+    "explicitRequirements": ["table filtering"],
+    "explicitConstraints": ["new npm packages", "public props"],
+    "expectedBehaviour": "Preserves both negative constraints"
+  },
+  {
+    "id": "rst-04",
+    "originalInput": "Update src/form.tsx without modifying the database schema, without breaking keyboard navigation, and without changing existing error styles.",
+    "category": "explicit_restrictions",
+    "expectedPrimaryIntent": "Update src/form.tsx under three explicit restrictions",
+    "explicitRequirements": ["src/form.tsx"],
+    "explicitConstraints": ["database schema", "keyboard navigation", "error styles"],
+    "expectedBehaviour": "Retains all three restrictions and target file"
+  },
+  {
+    "id": "rst-05",
+    "originalInput": "Refactor billing calculation helper; never alter tax rounding rules or currency precision.",
+    "category": "explicit_restrictions",
+    "expectedPrimaryIntent": "Refactor billing helper while preserving tax and precision rules",
+    "explicitRequirements": ["billing"],
+    "explicitConstraints": ["tax rounding", "currency precision"],
+    "expectedBehaviour": "Preserves financial invariants inside Restrictions"
+  },
+  {
+    "id": "rst-06",
+    "originalInput": "Add export to JSON in ResultsPanel without removing TXT or Markdown export.",
+    "category": "explicit_restrictions",
+    "expectedPrimaryIntent": "Add JSON export while keeping TXT and Markdown export",
+    "explicitRequirements": ["json export", "resultspanel"],
+    "explicitConstraints": ["txt", "markdown"],
+    "expectedBehaviour": "Preserves existing export capabilities"
+  },
+  {
+    "id": "rst-07",
+    "originalInput": "Fix CSS overflow in sidebar; do not modify auth, routing, or API layers.",
+    "category": "explicit_restrictions",
+    "expectedPrimaryIntent": "Fix sidebar CSS overflow scoped strictly to UI",
+    "explicitRequirements": ["sidebar", "overflow"],
+    "explicitConstraints": ["auth", "routing", "api"],
+    "expectedBehaviour": "Protects auth, routing, and API layers"
+  },
+
+  {
+    "id": "gd-01",
+    "originalInput": "Add a reset button to src/ui/components/SlopInputPanel.tsx that clears input and restores focus to the textarea.",
+    "category": "well_written",
+    "expectedPrimaryIntent": "Add accessible reset button to SlopInputPanel.tsx",
+    "explicitRequirements": ["SlopInputPanel.tsx", "reset button", "focus"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Produces Ready status with minimal unnecessary assumptions"
+  },
+  {
+    "id": "gd-02",
+    "originalInput": "Add unit tests in tests/storage/exportUtils.test.ts verifying formatAsTxt and formatAsMarkdown preserve fenced code blocks.",
+    "category": "well_written",
+    "expectedPrimaryIntent": "Add exportUtils unit tests for fenced code block preservation",
+    "explicitRequirements": ["tests/storage/exportUtils.test.ts", "formatAsTxt", "formatAsMarkdown"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves exact file path and symbol names cleanly"
+  },
+  {
+    "id": "gd-03",
+    "originalInput": "Update src/engine/modules/01-inputNormalizer.ts to normalize non-breaking spaces (\\u00A0) to regular spaces while preserving code blocks.",
+    "category": "well_written",
+    "expectedPrimaryIntent": "Normalize non-breaking spaces in 01-inputNormalizer.ts",
+    "explicitRequirements": ["01-inputNormalizer.ts", "non-breaking spaces", "code blocks"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves file path and requirement without excessive boilerplate"
+  },
+  {
+    "id": "gd-04",
+    "originalInput": "Create a GitHub Actions workflow in .github/workflows/ci.yml that runs npm ci, npm run typecheck, and npm test on pull requests to main.",
+    "category": "well_written",
+    "expectedPrimaryIntent": "Create CI workflow for typecheck and tests on PRs to main",
+    "explicitRequirements": [".github/workflows/ci.yml", "typecheck", "npm test"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Retains exact path and command sequence"
+  },
+  {
+    "id": "gd-05",
+    "originalInput": "Extract duplicate date formatting logic from HistoryDrawer.tsx and ResultsSection.tsx into src/utils/formatDate.ts without changing displayed output.",
+    "category": "well_written",
+    "expectedPrimaryIntent": "Extract shared date formatting helper into formatDate.ts",
+    "explicitRequirements": ["HistoryDrawer.tsx", "ResultsSection.tsx", "src/utils/formatDate.ts"],
+    "explicitConstraints": ["displayed output"],
+    "expectedBehaviour": "Preserves all three file paths and behavioural constraint"
+  },
+  {
+    "id": "gd-06",
+    "originalInput": "Document installation steps and localStorage privacy boundaries in README.md without claiming server-side encryption.",
+    "category": "well_written",
+    "expectedPrimaryIntent": "Document installation and localStorage boundaries in README.md",
+    "explicitRequirements": ["README.md", "installation", "localStorage"],
+    "explicitConstraints": ["server-side encryption"],
+    "expectedBehaviour": "Preserves documentation scope and negative constraint"
+  },
+  {
+    "id": "gd-07",
+    "originalInput": "Add keyboard Escape handler to ContextInjectorDrawer.tsx and verify focus returns to the trigger button on close.",
+    "category": "well_written",
+    "expectedPrimaryIntent": "Add Escape handler and focus restoration to ContextInjectorDrawer.tsx",
+    "explicitRequirements": ["ContextInjectorDrawer.tsx", "escape", "focus"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves target file and accessibility requirement"
+  },
+
+  {
+    "id": "amb-01",
+    "originalInput": "make it faster bro",
+    "category": "ambiguous",
+    "expectedPrimaryIntent": "Improve speed/performance of unspecified target",
+    "explicitRequirements": ["faster"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Detects ambiguity across runtime, load time, animation speed, or operation"
+  },
+  {
+    "id": "amb-02",
+    "originalInput": "build me something cool idk just make it look expensive",
+    "category": "ambiguous",
+    "expectedPrimaryIntent": "Build an ambitious, high-craft product with unspecified deliverable",
+    "explicitRequirements": ["expensive"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Flags missing deliverable and presents What Did You Mean options"
+  },
+  {
+    "id": "amb-03",
+    "originalInput": "fix auth",
+    "category": "ambiguous",
+    "expectedPrimaryIntent": "Fix authentication issue",
+    "explicitRequirements": ["authentication"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Surfaces session expiry vs middleware/validation ambiguity"
+  },
+  {
+    "id": "amb-04",
+    "originalInput": "speed it up",
+    "category": "ambiguous",
+    "expectedPrimaryIntent": "Increase speed of unspecified target",
+    "explicitRequirements": ["speed"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Triggers contextual disambiguation for performance vs load vs UI"
+  },
+  {
+    "id": "amb-05",
+    "originalInput": "make the app look insane",
+    "category": "ambiguous",
+    "expectedPrimaryIntent": "Elevate visual polish of app",
+    "explicitRequirements": ["app"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Offers editorial minimalism vs rich motion disambiguation"
+  },
+  {
+    "id": "amb-06",
+    "originalInput": "this thing is busted",
+    "category": "ambiguous",
+    "expectedPrimaryIntent": "Fix broken component/behaviour",
+    "explicitRequirements": ["busted"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Flags vague pronoun/noun target and offers fix vs UX refactor"
+  },
+  {
+    "id": "amb-07",
+    "originalInput": "add export and save it",
+    "category": "ambiguous",
+    "expectedPrimaryIntent": "Add export functionality with persistence",
+    "explicitRequirements": ["export", "save"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Flags missing export format and storage mechanism"
+  },
+
+  {
+    "id": "mlt-01",
+    "originalInput": "fix login bug and add dark mode toggle and improve mobile spacing",
+    "category": "multiple_tasks",
+    "expectedPrimaryIntent": "Fix login bug, add dark mode toggle, improve mobile spacing",
+    "explicitRequirements": ["login", "dark mode", "mobile spacing"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Separates primary and secondary objectives across all three tasks"
+  },
+  {
+    "id": "mlt-02",
+    "originalInput": "optimize database query latency, write unit tests for orders repo, and update README docs",
+    "category": "multiple_tasks",
+    "expectedPrimaryIntent": "Optimize DB query, add unit tests, update README",
+    "explicitRequirements": ["database query", "unit tests", "readme"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves all three tasks and classifies multi-domain work"
+  },
+  {
+    "id": "mlt-03",
+    "originalInput": "refactor parser.ts, add error handling for malformed JSON, and log warnings without crashing",
+    "category": "multiple_tasks",
+    "expectedPrimaryIntent": "Refactor parser.ts, handle malformed JSON, log warnings safely",
+    "explicitRequirements": ["parser.ts", "error handling", "malformed json"],
+    "explicitConstraints": ["crashing"],
+    "expectedBehaviour": "Preserves file target, error handling, and non-crash constraint"
+  },
+  {
+    "id": "mlt-04",
+    "originalInput": "redesign navbar, add search keyboard shortcut Cmd+K, and fix footer links on mobile",
+    "category": "multiple_tasks",
+    "expectedPrimaryIntent": "Redesign navbar, add Cmd+K search, fix mobile footer",
+    "explicitRequirements": ["navbar", "cmd+k", "footer"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Preserves shortcut token and all three UI subtasks"
+  },
+  {
+    "id": "mlt-05",
+    "originalInput": "add CSV import, validate duplicate emails, show progress bar, and preserve existing JSON import",
+    "category": "multiple_tasks",
+    "expectedPrimaryIntent": "Add validated CSV import with progress UI while preserving JSON import",
+    "explicitRequirements": ["csv import", "duplicate emails", "progress bar"],
+    "explicitConstraints": ["json import"],
+    "expectedBehaviour": "Preserves all subtasks and JSON import constraint"
+  },
+  {
+    "id": "mlt-06",
+    "originalInput": "fix esp32 watchdog reset, document pinout in README, and add unit tests for packet decoder",
+    "category": "multiple_tasks",
+    "expectedPrimaryIntent": "Fix ESP32 watchdog reset, document pinout, test packet decoder",
+    "explicitRequirements": ["esp32", "pinout", "packet decoder"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Handles embedded + documentation + testing in one instruction"
+  },
+  {
+    "id": "mlt-07",
+    "originalInput": "research postgres vs sqlite tradeoffs, summarize pros and cons, and recommend schema indexes",
+    "category": "multiple_tasks",
+    "expectedPrimaryIntent": "Compare Postgres vs SQLite tradeoffs and recommend indexes",
+    "explicitRequirements": ["postgres", "sqlite", "schema indexes"],
+    "explicitConstraints": [],
+    "expectedBehaviour": "Classifies research and preserves both comparison targets"
+  }
+]

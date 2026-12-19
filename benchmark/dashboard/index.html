@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slop Prompter — Benchmark Dashboard</title>
+    <style>
+      :root {
+        --bg: #0a0b0e;
+        --surface: #111318;
+        --elevated: #171a21;
+        --border: #232732;
+        --ink: #f2f4f8;
+        --muted: #9ca3b2;
+        --dim: #6b7280;
+        --signal: #e5ff44;
+        --ok: #10b981;
+        --warn: #f59e0b;
+        --bad: #f43f5e;
+        --sky: #38bdf8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+        line-height: 1.5;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 20px;
+        margin-bottom: 28px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        margin: 0 0 14px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 4px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 16px;
+      }
+      .kpi-val {
+        font-size: 26px;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+      .kpi-label {
+        font-size: 11px;
+        color: var(--dim);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .bar-row {
+        display: grid;
+        grid-template-columns: 170px 1fr 64px;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+        font-size: 12px;
+      }
+      .bar-track {
+        height: 10px;
+        background: var(--elevated);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        background: var(--signal);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        color: var(--dim);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .pill-ok {
+        color: var(--ok);
+      }
+      .pill-warn {
+        color: var(--warn);
+      }
+      .pill-bad {
+        color: var(--bad);
+      }
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      select,
+      input {
+        background: var(--elevated);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+      @media (max-width: 640px) {
+        .bar-row {
+          grid-template-columns: 120px 1fr 56px;
+        }
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div>
+          <span class="badge mono" id="run-meta">Loading benchmark run...</span>
+          <h1 style="margin-top: 10px">
+            Slop Prompter — Benchmark Dashboard
+          </h1>
+          <p style="margin: 4px 0 0; color: var(--muted); font-size: 14px">
+            Live data loaded directly from actual deterministic benchmark runs.
+          </p>
+        </div>
+        <div>
+          <a
+            href="../README.md"
+            class="badge mono"
+            style="text-decoration: none; color: var(--signal)"
+            >Read Full Report (benchmark/README.md)</a
+          >
+        </div>
+      </header>
+
+      <section class="kpi-grid" id="kpi-grid"></section>
+
+      <div class="grid-2">
+        <section class="card">
+          <h2 class="mono">Generation Mode Comparison</h2>
+          <div id="mode-table"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="mono">Platform Adapter Comparison</h2>
+          <div id="platform-table"></div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <h2 class="mono">Requirement Preservation by Category</h2>
+          <div id="category-bars"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="mono">Prompt Expansion &amp; Assumptions by Category</h2>
+          <div id="expansion-bars"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2 class="mono">Failure Analysis (Unfiltered Actual Failures)</h2>
+        <div class="filter-row">
+          <select id="fail-platform">
+            <option value="all">All Platforms</option>
+            <option value="antigravity">Antigravity</option>
+            <option value="claude-code">Claude Code</option>
+            <option value="codex">Codex</option>
+          </select>
+          <select id="fail-mode">
+            <option value="all">All Modes</option>
+            <option value="quick">Quick</option>
+            <option value="detailed">Detailed</option>
+            <option value="extreme">Extreme</option>
+          </select>
+          <input
+            id="fail-search"
+            type="search"
+            placeholder="Filter by case ID or reason..."
+          />
+        </div>
+        <div style="overflow-x: auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Category</th>
+                <th>Platform</th>
+                <th>Mode</th>
+                <th>Original Input</th>
+                <th>Failure Reason</th>
+              </tr>
+            </thead>
+            <tbody id="failures-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script src="./benchmark-data.js"></script>
+    <script>
+      (function () {
+        const data = window.SLOP_BENCHMARK_DATA;
+        if (!data) {
+          document.getElementById('run-meta').textContent =
+            'Run `npm run benchmark` to populate benchmark-data.js';
+          return;
+        }
+
+        const { metadata, overall, byMode, byPlatform, byCategory, failures } =
+          data;
+
+        document.getElementById('run-meta').textContent =
+          `${metadata.runId} · Engine ${metadata.engineVersion} · ${metadata.datasetCases} cases · ${metadata.totalTransformations} runs`;
+
+        const kpis = [
+          {
+            label: 'Total Runs',
+            val: `${overall.totalRuns}`,
+            cls: '',
+          },
+          {
+            label: 'Pass Rate',
+            val: `${overall.passRate}%`,
+            cls: overall.passRate >= 90 ? 'pill-ok' : 'pill-warn',
+          },
+          {
+            label: 'Req Preservation',
+            val: `${overall.avgRequirementPreservationRate}%`,
+            cls: 'pill-ok',
+          },
+          {
+            label: 'Constraint Preservation',
+            val: `${overall.avgConstraintPreservationRate}%`,
+            cls: 'pill-ok',
+          },
+          {
+            label: 'Avg Words (In → Out)',
+            val: `${overall.avgOriginalWords} → ${overall.avgGeneratedWords}`,
+            cls: '',
+          },
+          {
+            label: 'Avg Assumptions',
+            val: `${overall.avgAssumptionsPerPrompt}`,
+            cls: '',
+          },
+          {
+            label: 'Duplicate Bullets',
+            val: `${overall.avgRedundancyCount}`,
+            cls: 'pill-ok',
+          },
+          {
+            label: 'Avg Time (p95)',
+            val: `${overall.avgGenerationTimeMs}ms (${overall.p95GenerationTimeMs}ms)`,
+            cls: '',
+          },
+        ];
+
+        document.getElementById('kpi-grid').innerHTML = kpis
+          .map(
+            (k) => `
+          <div class="card">
+            <div class="kpi-label mono">${k.label}</div>
+            <div class="kpi-val mono ${k.cls}">${k.val}</div>
+          </div>`
+          )
+          .join('');
+
+        function renderSummaryTable(containerId, map) {
+          const rows = Object.entries(map)
+            .map(
+              ([name, s]) => `
+            <tr>
+              <td class="mono">${name}</td>
+              <td class="mono">${s.avgGeneratedWords}</td>
+              <td class="mono">${s.avgRequirementPreservationRate}%</td>
+              <td class="mono">${s.avgConstraintPreservationRate}%</td>
+              <td class="mono">${s.passRate}%</td>
+              <td class="mono">${s.avgGenerationTimeMs} ms</td>
+            </tr>`
+            )
+            .join('');
+          document.getElementById(containerId).innerHTML = `
+            <div style="overflow-x:auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Avg Words</th>
+                    <th>Req %</th>
+                    <th>Constraint %</th>
+                    <th>Pass %</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>`;
+        }
+
+        renderSummaryTable('mode-table', byMode);
+        renderSummaryTable('platform-table', byPlatform);
+
+        const catEntries = Object.entries(byCategory);
+        document.getElementById('category-bars').innerHTML = catEntries
+          .sort(
+            (a, b) =>
+              a[1].avgRequirementPreservationRate -
+              b[1].avgRequirementPreservationRate
+          )
+          .map(([cat, s]) => {
+            const color =
+              s.avgRequirementPreservationRate >= 95
+                ? 'var(--ok)'
+                : s.avgRequirementPreservationRate >= 80
+                  ? 'var(--signal)'
+                  : 'var(--warn)';
+            return `
+            <div class="bar-row">
+              <span class="mono" style="color:var(--muted)">${cat}</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${s.avgRequirementPreservationRate}%;background:${color}"></div></div>
+              <span class="mono">${s.avgRequirementPreservationRate}%</span>
+            </div>`;
+          })
+          .join('');
+
+        const maxWords = Math.max(
+          ...catEntries.map(([, s]) => s.avgGeneratedWords),
+          1
+        );
+        document.getElementById('expansion-bars').innerHTML = catEntries
+          .map(
+            ([cat, s]) => `
+            <div class="bar-row">
+              <span class="mono" style="color:var(--muted)">${cat}</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${Math.round((s.avgGeneratedWords / maxWords) * 100)}%;background:var(--sky)"></div></div>
+              <span class="mono">${Math.round(s.avgGeneratedWords)}w (${s.avgAssumptionsPerPrompt}a)</span>
+            </div>`
+          )
+          .join('');
+
+        const platSel = document.getElementById('fail-platform');
+        const modeSel = document.getElementById('fail-mode');
+        const searchInp = document.getElementById('fail-search');
+
+        function renderFailures() {
+          const p = platSel.value;
+          const m = modeSel.value;
+          const q = searchInp.value.trim().toLowerCase();
+          const filtered = failures.filter((f) => {
+            if (p !== 'all' && f.platform !== p) return false;
+            if (m !== 'all' && f.mode !== m) return false;
+            if (
+              q &&
+              !f.caseId.toLowerCase().includes(q) &&
+              !f.originalInput.toLowerCase().includes(q) &&
+              !f.failureReasons.join(' ').toLowerCase().includes(q)
+            ) {
+              return false;
+            }
+            return true;
+          });
+
+          const tbody = document.getElementById('failures-body');
+          if (filtered.length === 0) {
+            tbody.innerHTML =
+              '<tr><td colspan="6" style="color:var(--dim)">No matching failure records.</td></tr>';
+            return;
+          }
+          tbody.innerHTML = filtered
+            .map(
+              (f) => `
+            <tr>
+              <td class="mono">${f.caseId}</td>
+              <td class="mono">${f.category}</td>
+              <td class="mono">${f.platform}</td>
+              <td class="mono">${f.mode}</td>
+              <td class="mono">${f.originalInput}</td>
+              <td class="pill-bad">${f.failureReasons.join('; ')}</td>
+            </tr>`
+            )
+            .join('');
+        }
+
+        platSel.addEventListener('change', renderFailures);
+        modeSel.addEventListener('change', renderFailures);
+        searchInp.addEventListener('input', renderFailures);
+        renderFailures();
+      })();
+    </script>
+  </body>
+</html>

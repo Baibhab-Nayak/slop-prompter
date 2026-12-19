@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-label="Platform Adapter Comparison (Antigravity vs. Claude Code vs. Codex)">
+  <rect width="760" height="340" rx="8" fill="#0A0B0E" stroke="#232732" />
+  <text x="24" y="32" fill="#F2F4F8" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Platform Adapter Comparison (Antigravity vs. Claude Code vs. Codex)</text>
+  <text x="24" y="50" fill="#9CA3B2" font-family="ui-monospace, monospace" font-size="11">Mean output length (words) and overall pass rate (%) across all 315 runs per platform</text>
+  
+  <rect x="24" y="64" width="10" height="10" rx="2" fill="#38BDF8" />
+  <text x="40" y="73" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="11">Avg Output Words</text>
+
+  <rect x="194" y="64" width="10" height="10" rx="2" fill="#10B981" />
+  <text x="210" y="73" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="11">Pass Rate (%)</text>
+  
+  <line x1="64" y1="284" x2="730" y2="284" stroke="#1E222D" stroke-dasharray="3,3" />
+  <text x="54" y="288" text-anchor="end" fill="#6B7280" font-family="ui-monospace, monospace" font-size="11">0</text>
+
+  <line x1="64" y1="236" x2="730" y2="236" stroke="#1E222D" stroke-dasharray="3,3" />
+  <text x="54" y="240" text-anchor="end" fill="#6B7280" font-family="ui-monospace, monospace" font-size="11">88</text>
+
+  <line x1="64" y1="188" x2="730" y2="188" stroke="#1E222D" stroke-dasharray="3,3" />
+  <text x="54" y="192" text-anchor="end" fill="#6B7280" font-family="ui-monospace, monospace" font-size="11">175</text>
+
+  <line x1="64" y1="140" x2="730" y2="140" stroke="#1E222D" stroke-dasharray="3,3" />
+  <text x="54" y="144" text-anchor="end" fill="#6B7280" font-family="ui-monospace, monospace" font-size="11">263</text>
+
+  <line x1="64" y1="92" x2="730" y2="92" stroke="#1E222D" stroke-dasharray="3,3" />
+  <text x="54" y="96" text-anchor="end" fill="#6B7280" font-family="ui-monospace, monospace" font-size="11">350</text>
+  
+  <g>
+    
+    <rect x="128" y="115.3965714285714" width="44" height="168.6034285714286" rx="3" fill="#38BDF8" />
+    <text x="150" y="109.3965714285714" text-anchor="middle" fill="#F2F4F8" font-family="ui-monospace, monospace" font-size="10">307</text>
+
+    <rect x="178" y="231.75405714285716" width="44" height="52.24594285714285" rx="3" fill="#10B981" />
+    <text x="200" y="225.75405714285716" text-anchor="middle" fill="#F2F4F8" font-family="ui-monospace, monospace" font-size="10">95</text>
+    <text x="175" y="306" text-anchor="middle" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="12">ANTIGRAVITY</text>
+  </g>
+
+  <g>
+    
+    <rect x="350" y="115.85188571428571" width="44" height="168.14811428571429" rx="3" fill="#38BDF8" />
+    <text x="372" y="109.85188571428571" text-anchor="middle" fill="#F2F4F8" font-family="ui-monospace, monospace" font-size="10">307</text>
+
+    <rect x="400" y="231.75405714285716" width="44" height="52.24594285714285" rx="3" fill="#10B981" />
+    <text x="422" y="225.75405714285716" text-anchor="middle" fill="#F2F4F8" font-family="ui-monospace, monospace" font-size="10">95</text>
+    <text x="397" y="306" text-anchor="middle" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="12">CLAUDE-CODE</text>
+  </g>
+
+  <g>
+    
+    <rect x="572" y="128.03017142857144" width="44" height="155.96982857142856" rx="3" fill="#38BDF8" />
+    <text x="594" y="122.03017142857144" text-anchor="middle" fill="#F2F4F8" font-family="ui-monospace, monospace" font-size="10">284</text>
+
+    <rect x="622" y="231.75405714285716" width="44" height="52.24594285714285" rx="3" fill="#10B981" />
+    <text x="644" y="225.75405714285716" text-anchor="middle" fill="#F2F4F8" font-family="ui-monospace, monospace" font-size="10">95</text>
+    <text x="619" y="306" text-anchor="middle" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="12">CODEX</text>
+  </g>
+</svg>

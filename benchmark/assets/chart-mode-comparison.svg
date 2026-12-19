@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-label="Generation Mode Comparison (Quick vs. Detailed vs. Extreme)">
+  <rect width="760" height="340" rx="8" fill="#0A0B0E" stroke="#232732" />
+  <text x="24" y="32" fill="#F2F4F8" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Generation Mode Comparison (Quick vs. Detailed vs. Extreme)</text>
+  <text x="24" y="50" fill="#9CA3B2" font-family="ui-monospace, monospace" font-size="11">Average output words and average assumptions per generated prompt</text>
+  
+  <rect x="24" y="64" width="10" height="10" rx="2" fill="#E5FF44" />
+  <text x="40" y="73" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="11">Avg Output Words</text>
+
+  <rect x="194" y="64" width="10" height="10" rx="2" fill="#10B981" />
+  <text x="210" y="73" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="11">Pass Rate (%)</text>
+  
+  <line x1="64" y1="284" x2="730" y2="284" stroke="#1E222D" stroke-dasharray="3,3" />
+  <text x="54" y="288" text-anchor="end" fill="#6B7280" font-family="ui-monospace, monospace" font-size="11">0</text>
+
+  <line x1="64" y1="236" x2="730" y2="236" stroke="#1E222D" stroke-dasharray="3,3" />
+  <text x="54" y="240" text-anchor="end" fill="#6B7280" font-family="ui-monospace, monospace" font-size="11">113</text>
+
+  <line x1="64" y1="188" x2="730" y2="188" stroke="#1E222D" stroke-dasharray="3,3" />
+  <text x="54" y="192" text-anchor="end" fill="#6B7280" font-family="ui-monospace, monospace" font-size="11">225</text>
+
+  <line x1="64" y1="140" x2="730" y2="140" stroke="#1E222D" stroke-dasharray="3,3" />
+  <text x="54" y="144" text-anchor="end" fill="#6B7280" font-family="ui-monospace, monospace" font-size="11">338</text>
+
+  <line x1="64" y1="92" x2="730" y2="92" stroke="#1E222D" stroke-dasharray="3,3" />
+  <text x="54" y="96" text-anchor="end" fill="#6B7280" font-family="ui-monospace, monospace" font-size="11">450</text>
+  
+  <g>
+    
+    <rect x="128" y="208.38186666666667" width="44" height="75.61813333333333" rx="3" fill="#E5FF44" />
+    <text x="150" y="202.38186666666667" text-anchor="middle" fill="#F2F4F8" font-family="ui-monospace, monospace" font-size="10">177</text>
+
+    <rect x="178" y="243.36426666666665" width="44" height="40.635733333333334" rx="3" fill="#10B981" />
+    <text x="200" y="237.36426666666665" text-anchor="middle" fill="#F2F4F8" font-family="ui-monospace, monospace" font-size="10">95</text>
+    <text x="175" y="306" text-anchor="middle" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="12">QUICK</text>
+  </g>
+
+  <g>
+    
+    <rect x="350" y="158.5472" width="44" height="125.4528" rx="3" fill="#E5FF44" />
+    <text x="372" y="152.5472" text-anchor="middle" fill="#F2F4F8" font-family="ui-monospace, monospace" font-size="10">294</text>
+
+    <rect x="400" y="243.36426666666665" width="44" height="40.635733333333334" rx="3" fill="#10B981" />
+    <text x="422" y="237.36426666666665" text-anchor="middle" fill="#F2F4F8" font-family="ui-monospace, monospace" font-size="10">95</text>
+    <text x="397" y="306" text-anchor="middle" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="12">DETAILED</text>
+  </g>
+
+  <g>
+    
+    <rect x="572" y="101.8432" width="44" height="182.1568" rx="3" fill="#E5FF44" />
+    <text x="594" y="95.8432" text-anchor="middle" fill="#F2F4F8" font-family="ui-monospace, monospace" font-size="10">427</text>
+
+    <rect x="622" y="243.36426666666665" width="44" height="40.635733333333334" rx="3" fill="#10B981" />
+    <text x="644" y="237.36426666666665" text-anchor="middle" fill="#F2F4F8" font-family="ui-monospace, monospace" font-size="10">95</text>
+    <text x="619" y="306" text-anchor="middle" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="12">EXTREME</text>
+  </g>
+</svg>

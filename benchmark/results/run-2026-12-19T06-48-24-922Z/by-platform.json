@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "runId": "run-2026-12-19T06-48-24-922Z",
+    "executedAt": "2026-12-19T06:48:25.462Z",
+    "engineVersion": "0.6.0-adapters",
+    "datasetCases": 105,
+    "totalTransformations": 945,
+    "modes": [
+      "quick",
+      "detailed",
+      "extreme"
+    ],
+    "platforms": [
+      "antigravity",
+      "claude-code",
+      "codex"
+    ]
+  },
+  "byPlatform": {
+    "antigravity": {
+      "totalRuns": 315,
+      "passedRuns": 296,
+      "failedRuns": 19,
+      "passRate": 93.97,
+      "avgOriginalWords": 10.42,
+      "avgGeneratedWords": 307.55,
+      "avgExpansionPercentage": 4142.85,
+      "avgRequirementPreservationRate": 95.56,
+      "avgConstraintPreservationRate": 100,
+      "avgAssumptionsPerPrompt": 0.91,
+      "avgUnnecessaryAssumptionsPerPrompt": 0,
+      "avgRedundancyCount": 0,
+      "ambiguityDetectionRate": 15.24,
+      "avgUnnecessaryExpansionPerPrompt": 0,
+      "avgGenerationTimeMs": 0.56,
+      "p95GenerationTimeMs": 0.95
+    },
+    "claude-code": {
+      "totalRuns": 315,
+      "passedRuns": 296,
+      "failedRuns": 19,
+      "passRate": 93.97,
+      "avgOriginalWords": 10.42,
+      "avgGeneratedWords": 306.72,
+      "avgExpansionPercentage": 4135.24,
+      "avgRequirementPreservationRate": 95.56,
+      "avgConstraintPreservationRate": 100,
+      "avgAssumptionsPerPrompt": 0.91,
+      "avgUnnecessaryAssumptionsPerPrompt": 0,
+      "avgRedundancyCount": 0,
+      "ambiguityDetectionRate": 15.24,
+      "avgUnnecessaryExpansionPerPrompt": 0,
+      "avgGenerationTimeMs": 0.44,
+      "p95GenerationTimeMs": 0.77
+    },
+    "codex": {
+      "totalRuns": 315,
+      "passedRuns": 296,
+      "failedRuns": 19,
+      "passRate": 93.97,
+      "avgOriginalWords": 10.42,
+      "avgGeneratedWords": 284.52,
+      "avgExpansionPercentage": 3819.31,
+      "avgRequirementPreservationRate": 95.56,
+      "avgConstraintPreservationRate": 100,
+      "avgAssumptionsPerPrompt": 0.91,
+      "avgUnnecessaryAssumptionsPerPrompt": 0,
+      "avgRedundancyCount": 0,
+      "ambiguityDetectionRate": 15.24,
+      "avgUnnecessaryExpansionPerPrompt": 0,
+      "avgGenerationTimeMs": 0.46,
+      "p95GenerationTimeMs": 0.81
+    }
+  }
+}

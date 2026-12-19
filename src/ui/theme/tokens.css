@@ -1,0 +1,23 @@
+:root {
+  --bg-canvas: #0a0b0e;
+  --bg-surface: #111318;
+  --bg-elevated: #171a21;
+  --border-default: #232732;
+  --border-strong: #343a4a;
+  --ink-primary: #f2f4f8;
+  --ink-muted: #9ca3b2;
+  --ink-dim: #6b7280;
+  --signal: #e5ff44;
+  --signal-hover: #d6f52e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

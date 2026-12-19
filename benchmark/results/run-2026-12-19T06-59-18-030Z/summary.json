@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "runId": "run-2026-12-19T06-59-18-030Z",
+    "executedAt": "2026-12-19T06:59:18.605Z",
+    "engineVersion": "1.0.0",
+    "datasetCases": 105,
+    "totalTransformations": 945,
+    "modes": [
+      "quick",
+      "detailed",
+      "extreme"
+    ],
+    "platforms": [
+      "antigravity",
+      "claude-code",
+      "codex"
+    ]
+  },
+  "overall": {
+    "totalRuns": 945,
+    "passedRuns": 900,
+    "failedRuns": 45,
+    "passRate": 95.24,
+    "avgOriginalWords": 10.42,
+    "avgGeneratedWords": 299.4,
+    "avgExpansionPercentage": 4030.92,
+    "avgRequirementPreservationRate": 96.51,
+    "avgConstraintPreservationRate": 100,
+    "avgAssumptionsPerPrompt": 0.91,
+    "avgUnnecessaryAssumptionsPerPrompt": 0,
+    "avgRedundancyCount": 0,
+    "ambiguityDetectionRate": 15.24,
+    "avgUnnecessaryExpansionPerPrompt": 0,
+    "avgGenerationTimeMs": 0.52,
+    "p95GenerationTimeMs": 0.96
+  }
+}

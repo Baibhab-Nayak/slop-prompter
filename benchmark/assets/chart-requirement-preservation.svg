@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="592" viewBox="0 0 760 592" role="img" aria-label="Requirement Preservation Rate by Category">
+  <rect width="760" height="592" rx="8" fill="#0A0B0E" stroke="#232732" />
+  <text x="24" y="34" fill="#F2F4F8" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600">Requirement Preservation Rate by Category</text>
+  <text x="24" y="54" fill="#9CA3B2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Percentage of explicit requirements retained in generated prompts</text>
+  
+  <g transform="translate(0, 76)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Extremely Vague</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="329" height="18" rx="3" fill="#F59E0B" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">71.4%</text>
+  </g>
+
+  <g transform="translate(0, 108)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Ambiguous</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="394" height="18" rx="3" fill="#E5FF44" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">85.7%</text>
+  </g>
+
+  <g transform="translate(0, 140)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Explicit Restrictions</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="427" height="18" rx="3" fill="#E5FF44" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">92.9%</text>
+  </g>
+
+  <g transform="translate(0, 172)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Complex Multi-Req</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="449" height="18" rx="3" fill="#10B981" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">97.6%</text>
+  </g>
+
+  <g transform="translate(0, 204)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Short / Incomplete</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#10B981" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">100.0%</text>
+  </g>
+
+  <g transform="translate(0, 236)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Slang-Heavy</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#10B981" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">100.0%</text>
+  </g>
+
+  <g transform="translate(0, 268)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Profanity-Heavy</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#10B981" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">100.0%</text>
+  </g>
+
+  <g transform="translate(0, 300)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Frustrated / Broken</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#10B981" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">100.0%</text>
+  </g>
+
+  <g transform="translate(0, 332)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Technical Programming</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#10B981" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">100.0%</text>
+  </g>
+
+  <g transform="translate(0, 364)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Website &amp; UI/UX</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#10B981" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">100.0%</text>
+  </g>
+
+  <g transform="translate(0, 396)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Debugging</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#10B981" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">100.0%</text>
+  </g>
+
+  <g transform="translate(0, 428)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Robotics &amp; Embedded</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#10B981" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">100.0%</text>
+  </g>
+
+  <g transform="translate(0, 460)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Contradictory</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#10B981" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">100.0%</text>
+  </g>
+
+  <g transform="translate(0, 492)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Well-Written</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#10B981" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">100.0%</text>
+  </g>
+
+  <g transform="translate(0, 524)">
+    <text x="198" y="19" text-anchor="end" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">Multiple Tasks</text>
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#171A21" stroke="#232732" />
+    <rect x="210" y="5" width="460" height="18" rx="3" fill="#10B981" />
+    <text x="680" y="19" fill="#F2F4F8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">100.0%</text>
+  </g>
+</svg>
