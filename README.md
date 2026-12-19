@@ -123,17 +123,6 @@ For full CLI options, custom installation, updates, and safe uninstallation, see
 
 ---
 
-## Screenshots
-
-*Real application screenshots will be captured and linked prior to tagging the public GitHub release:*
-
-- `[Screenshot Placeholder: Slop Prompter Benchmark — Before/After Comparison Centerpiece]`
-- `[Screenshot Placeholder: V2 Control Center — Platforms, Don't Break My Shit 2.0 & Project Overrides]`
-- `[Screenshot Placeholder: Transparency & Monitoring — Prompt Analysis & Integration Health]`
-- `[Screenshot Placeholder: Standalone Prompt Composer & Slop Score]`
-
----
-
 ## Architecture
 
 ```text
