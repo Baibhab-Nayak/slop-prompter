@@ -6,12 +6,22 @@ import type {
   PlatformTarget,
   UserPreferences,
 } from '../../engine/core/types';
+import type { AdaptiveEnhancementMode } from '../../shared/runtimeProtocol';
 import { getLocalStorageUsage } from '../../storage/localStore';
+import type { RuntimeBridgeState } from '../hooks/useRuntimeBridge';
 
 interface SettingsDrawerProps {
   open: boolean;
   preferences: UserPreferences;
   historyCount: number;
+  runtimeBridge?: {
+    state: RuntimeBridgeState;
+    onSetConnection: (url: string, token: string) => void;
+    onRefresh: (url?: string, token?: string) => void;
+    onToggleEnabled: (enabled: boolean) => void;
+    onUpdateIntensity: (mode: AdaptiveEnhancementMode) => void;
+    onOpenControlCenter?: () => void;
+  };
   onClose: () => void;
   onUpdatePreferences: (patch: Partial<UserPreferences>) => void;
   onClearHistory: () => void;
@@ -28,6 +38,7 @@ export function SettingsDrawer({
   open,
   preferences,
   historyCount,
+  runtimeBridge,
   onClose,
   onUpdatePreferences,
   onClearHistory,
@@ -245,6 +256,161 @@ export function SettingsDrawer({
           </section>
 
           <hr className="border-border" />
+
+          {/* V2 Local Runtime Connection (Optional) */}
+          {runtimeBridge && (
+            <>
+              <section
+                className="space-y-3"
+                aria-labelledby="settings-runtime-heading"
+              >
+                <div className="flex items-center justify-between">
+                  <h3
+                    id="settings-runtime-heading"
+                    className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted"
+                  >
+                    Local Runtime (V2)
+                  </h3>
+                  <span
+                    className={`rounded border px-2 py-0.5 font-mono text-[10px] ${
+                      runtimeBridge.state.connected
+                        ? 'border-ok/40 bg-ok/10 text-ok'
+                        : 'border-border bg-surface-subtle text-ink-dim'
+                    }`}
+                  >
+                    {runtimeBridge.state.connected
+                      ? runtimeBridge.state.status?.enabled === false
+                        ? 'Connected · Paused'
+                        : 'Connected'
+                      : 'Standalone Offline'}
+                  </span>
+                </div>
+
+                <p className="text-xs leading-relaxed text-ink-dim">
+                  Connect to a running local runtime server on{' '}
+                  <code className="text-ink-muted">127.0.0.1</code> to toggle
+                  hook processing or inspect live counts. Works offline without
+                  it.
+                </p>
+
+                {runtimeBridge.onOpenControlCenter && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      runtimeBridge.onOpenControlCenter?.();
+                    }}
+                    className="w-full rounded border border-signal/50 bg-signal-muted px-3 py-2 font-mono text-xs font-medium text-signal hover:border-signal"
+                  >
+                    Open Full V2 Control Center →
+                  </button>
+                )}
+
+                <div className="grid grid-cols-1 gap-2">
+                  <input
+                    type="text"
+                    aria-label="Local runtime URL"
+                    value={runtimeBridge.state.url}
+                    onChange={(e) =>
+                      runtimeBridge.onSetConnection(
+                        e.target.value,
+                        runtimeBridge.state.token
+                      )
+                    }
+                    placeholder="http://127.0.0.1:4318"
+                    className="rounded border border-border bg-surface-subtle px-2.5 py-1.5 font-mono text-xs text-ink"
+                  />
+                  <div className="flex gap-2">
+                    <input
+                      type="password"
+                      aria-label="Local runtime bearer token"
+                      value={runtimeBridge.state.token}
+                      onChange={(e) =>
+                        runtimeBridge.onSetConnection(
+                          runtimeBridge.state.url,
+                          e.target.value
+                        )
+                      }
+                      placeholder="Bearer token (from ~/.slop-prompter/runtime.json)"
+                      className="flex-1 rounded border border-border bg-surface-subtle px-2.5 py-1.5 font-mono text-xs text-ink"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => runtimeBridge.onRefresh()}
+                      disabled={runtimeBridge.state.checking}
+                      className="rounded border border-border bg-surface-elevated px-3 py-1.5 text-xs font-medium text-ink hover:border-border-strong disabled:opacity-50"
+                    >
+                      {runtimeBridge.state.checking ? 'Checking…' : 'Connect'}
+                    </button>
+                  </div>
+                </div>
+
+                {runtimeBridge.state.error && (
+                  <p className="text-xs text-amber-300">
+                    {runtimeBridge.state.error}
+                  </p>
+                )}
+
+                {runtimeBridge.state.connected && runtimeBridge.state.status && (
+                  <div className="space-y-2.5 rounded border border-border bg-surface-subtle p-3 text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="text-ink-muted">Automatic Processing</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          runtimeBridge.onToggleEnabled(
+                            !runtimeBridge.state.status!.enabled
+                          )
+                        }
+                        className={`rounded border px-2.5 py-1 font-mono text-[11px] ${
+                          runtimeBridge.state.status.enabled
+                            ? 'border-ok/40 bg-ok/10 text-ok'
+                            : 'border-border bg-surface text-ink-muted'
+                        }`}
+                      >
+                        {runtimeBridge.state.status.enabled
+                          ? 'Enabled'
+                          : 'Disabled'}
+                      </button>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="runtime-intensity-select"
+                        className="text-ink-muted"
+                      >
+                        Runtime Intensity
+                      </label>
+                      <select
+                        id="runtime-intensity-select"
+                        value={runtimeBridge.state.status.defaultIntensity}
+                        onChange={(e) =>
+                          runtimeBridge.onUpdateIntensity(
+                            e.target.value as AdaptiveEnhancementMode
+                          )
+                        }
+                        className="rounded border border-border bg-surface px-2 py-1 font-mono text-[11px] text-ink"
+                      >
+                        <option value="auto">Auto (Adaptive)</option>
+                        <option value="quick">Quick</option>
+                        <option value="detailed">Detailed</option>
+                        <option value="extreme">Extreme</option>
+                      </select>
+                    </div>
+                    <div className="flex items-center justify-between font-mono text-[10px] text-ink-dim">
+                      <span>
+                        Processed: {runtimeBridge.state.status.processedCount}
+                      </span>
+                      <span>
+                        History entries: {runtimeBridge.state.history.length}
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </section>
+
+              <hr className="border-border" />
+            </>
+          )}
 
           {/* Privacy & Storage */}
           <section className="space-y-3" aria-labelledby="settings-privacy-heading">

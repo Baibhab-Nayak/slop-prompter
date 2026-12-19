@@ -406,6 +406,53 @@ export const TASK_DEFINITIONS: TaskDefinition[] = [
       'Confirm all requested deliverables are complete and clearly summarized.',
     ],
   },
+  {
+    category: 'security',
+    label: 'Security Improvements',
+    keywords: [
+      { term: 'security', weight: 4.5 },
+      { term: 'vulnerability', weight: 4.5 },
+      { term: 'xss', weight: 4.5 },
+      { term: 'csrf', weight: 4.5 },
+      { term: 'sql injection', weight: 4.5 },
+      { term: 'sanitize', weight: 4 },
+      { term: 'rate limit', weight: 4 },
+      { term: 'rbac', weight: 3.5 },
+      { term: 'permissions', weight: 3 },
+      { term: 'encrypt', weight: 4 },
+      { term: 'harden', weight: 4 },
+    ],
+    contextExpansions: [
+      'Validate and sanitize untrusted inputs at boundaries and verify authorization checks on affected paths.',
+      'Avoid introducing breaking auth contract changes or leaking secrets in logs or error messages.',
+    ],
+    verificationCriteria: [
+      'Verify negative and unauthorized test cases fail safely alongside happy-path checks.',
+    ],
+  },
+  {
+    category: 'testing',
+    label: 'Testing & Verification',
+    keywords: [
+      { term: 'unit test', weight: 4.5 },
+      { term: 'unit tests', weight: 4.5 },
+      { term: 'integration test', weight: 4.5 },
+      { term: 'e2e', weight: 4 },
+      { term: 'vitest', weight: 4 },
+      { term: 'jest', weight: 4 },
+      { term: 'playwright', weight: 4 },
+      { term: 'pytest', weight: 4 },
+      { term: 'coverage', weight: 3.5 },
+      { term: 'regression test', weight: 4 },
+    ],
+    contextExpansions: [
+      'Cover boundary conditions, failure paths, and regression cases alongside happy paths.',
+      'Keep tests deterministic, isolated, and aligned with existing suite conventions.',
+    ],
+    verificationCriteria: [
+      'Run the full relevant test suite and confirm zero skipped or relaxed assertions.',
+    ],
+  },
 ];
 
 export const TASK_DEFINITION_MAP: Record<string, TaskDefinition> =

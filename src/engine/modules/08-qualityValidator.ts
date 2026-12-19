@@ -289,7 +289,7 @@ export function validateQuality(
       lowerRaw
     );
   const wantsHeavyEffects =
-    /\b(?:lots\s+of\s+animations|heavy\s+animations|crazy\s+animations|visual\s+effects|flashy|elaborate\s+effects)\b/i.test(
+    /\b(?:lots\s+of\s+animations|heavy\s+animations|crazy\s+animations|as\s+many\s+animations(?:\s+as\s+possible)?|visual\s+effects|flashy|elaborate\s+effects)\b/i.test(
       lowerRaw
     );
   if (wantsMinimal && wantsHeavyEffects) {
@@ -298,7 +298,27 @@ export function validateQuality(
       axis: 'contradiction',
       severity: 'warning',
       message:
-        'Possible design conflict: "minimal" appearance vs. "lots of animations and visual effects" may pull in opposite directions—clarify which takes priority.',
+        'Possible design conflict: "minimal" appearance vs. heavy animations/visual effects may pull in opposite directions—clarify which takes priority.',
+      autoFixed: false,
+    });
+  }
+
+  // 5b2. Immutable files vs implementing in current application
+  const forbidsFileEdits =
+    /\b(?:don't|do\s+not|never|avoid)\s+(?:modify|edit|change|touch)(?:ing)?\s+(?:any\s+)?existing\s+files?\b/i.test(
+      lowerRaw
+    );
+  const requestsInPlaceChange =
+    /\b(?:implement|add|build|update|modify|fix)\b[^.\n]{0,60}\b(?:in\s+the\s+current|in\s+the\s+existing|in\s+this)\b/i.test(
+      lowerRaw
+    );
+  if (forbidsFileEdits && requestsInPlaceChange) {
+    issues.push({
+      id: 'q-contradiction-immutable-files',
+      axis: 'contradiction',
+      severity: 'warning',
+      message:
+        'Genuine contradiction: the request forbids modifying existing files while asking to implement changes inside the current application.',
       autoFixed: false,
     });
   }

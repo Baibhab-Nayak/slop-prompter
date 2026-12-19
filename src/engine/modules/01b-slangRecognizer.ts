@@ -35,7 +35,11 @@ export function recognizeSlang(
 ): SlangRecognitionResult {
   const text = normalized.normalizedText;
   const lower = text.toLowerCase();
-  const hasImperative = IMPERATIVE_LEAD_REGEX.test(lower);
+  const strippedNounDesign = lower.replace(
+    /\b(?:this|the|that|my|your|our|its)\s+design\b/gi,
+    ''
+  );
+  const hasImperative = IMPERATIVE_LEAD_REGEX.test(strippedNounDesign);
   const hasFailure = FAILURE_CONTEXT_REGEX.test(lower);
 
   const tokens = lower.split(/[^a-z0-9']+/).filter(Boolean);
@@ -109,7 +113,7 @@ export function recognizeSlang(
   // Only pure praise when declarative praise exists and no fix/change/build request accompanies it
   const hasAnyActionVerb =
     /\b(?:fix|make|build|create|add|update|change|refactor|optimize|design|improve|remove|help|write|clean)\b/i.test(
-      lower
+      strippedNounDesign
     );
   const isPurePraiseStatement =
     praiseSignalCount > 0 && !hasAnyActionVerb && !hasBrokenSlang;

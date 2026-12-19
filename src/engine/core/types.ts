@@ -29,6 +29,7 @@ export type TaskCategory =
   | 'bugfix'
   | 'feature'
   | 'performance'
+  | 'security'
   | 'testing'
   | 'architecture'
   | 'devops_config'

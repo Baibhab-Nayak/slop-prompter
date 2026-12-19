@@ -8,6 +8,7 @@ Slop Prompter is a 100% local, deterministic prompt engineering utility. Contrib
 
 ```bash
 npm install
+npm run build:all
 npm run dev
 ```
 
@@ -17,19 +18,21 @@ Before opening a pull request, run all checks:
 
 ```bash
 npm run typecheck
+npm run build:all
 npm test
 npm run build
 ```
 
-If you modify any engine module (`src/engine/`), also verify that existing tests still pass and check whether new unit tests are needed in `tests/`. Do not tune engine heuristics specifically to overfit `benchmark/dataset/cases.json`.
+If you modify any engine module (`src/engine/`), runtime (`src/runtime/`), adapter (`src/integrations/`), or benchmark module (`src/benchmark/`), verify that existing tests pass and add regression tests in `tests/`. Do not tune engine heuristics specifically to overfit `benchmark/dataset/cases.json` or V2 `src/benchmark/suite.ts`.
 
 ## Where to Contribute
 
 - **Slang & Profanity Dictionaries:** `src/engine/dictionaries/slang.ts`, `src/engine/dictionaries/profanity.ts`, and contextual rules in `src/engine/modules/01b-slangRecognizer.ts` and `01c-profanityInterpreter.ts`.
-- **Task Classification & Context Expansion:** `src/engine/modules/03-taskClassifier.ts` and `04-contextExpander.ts`.
-- **Platform Adapters:** Modular adapters under `src/engine/adapters/` (e.g., future adapters following `PlatformAdapter` in `src/engine/adapters/types.ts`).
+- **V2 Intelligence & Context Injection:** `src/engine/v2/` and `src/context/projectScanner.ts`.
+- **Local Runtime, Transparency & Diagnostics:** `src/runtime/`.
+- **Platform Adapters & Installers:** `src/integrations/` (`antigravity`, `claude-code`, `codex`) and `src/installer/`.
+- **Benchmark V2 Suite & Scoring:** `src/benchmark/`.
 - **UI & Accessibility:** Components under `src/ui/components/`.
-- **Human Evaluation:** See `benchmark/human-evaluation/EVALUATION_GUIDE.md` if you want to submit real manual prompt ratings.
 
 ## Pull Request Guidelines
 

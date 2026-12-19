@@ -3,6 +3,7 @@ node_modules/
 
 # Build outputs
 dist/
+dist-runtime/
 dist-ssr/
 benchmark/runner/.dist/
 

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "slop-prompter-marketplace",
+  "version": "2.0.0",
+  "description": "Local-first deterministic prompt enhancement plugin marketplace for Slop Prompter.",
+  "owner": {
+    "name": "Baibhab Nayak",
+    "email": "thebaibhab@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "slop-prompter",
+      "description": "Automatically analyses messy developer prompts locally and injects concise, factual contextual guidance via UserPromptSubmit.",
+      "author": {
+        "name": "Baibhab Nayak",
+        "email": "thebaibhab@gmail.com"
+      },
+      "category": "development",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Baibhab-Nayak/slop-prompter.git",
+        "path": "integrations/claude-code",
+        "ref": "main"
+      }
+    }
+  ]
+}
