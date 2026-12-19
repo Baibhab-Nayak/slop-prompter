@@ -28,4 +28,5 @@ Items marked `[x]` were verified directly in this workspace; items marked `[ ]` 
 - [x] Merge `v2-development` into `main` (only after explicit approval)
 - [ ] Set GitHub repository description and topics (`prompt-engineering`, `ai-coding`, `developer-tools`, `claude-code`, `codex`, `antigravity`, `open-source`, `local-first`) *(requires GitHub Web UI / `gh` CLI)*
 - [ ] Upload `public/social-preview.svg` (or PNG export) in GitHub Repository Settings → Social Preview *(requires GitHub Web UI)*
+- [x] Capture and attach real application screenshots in `README.md` (`public/screenshots/*.png`)
 - [x] Push commits & create `v2.0.0` GitHub release tag (only after explicit approval)

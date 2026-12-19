@@ -123,6 +123,24 @@ For full CLI options, custom installation, updates, and safe uninstallation, see
 
 ---
 
+## Screenshots
+
+### Prompt Composer & Safeguard Controls
+![Slop Prompter Main Composer](public/screenshots/01-composer.png)
+
+![Slop Prompter Platform, Mode & Safeguard Controls](public/screenshots/02-controls.png)
+
+### Before / After Prompt Comparison
+![Slop Prompter Before and After Prompt Comparison](public/screenshots/03-prompt-comparison.png)
+
+### Heuristic Slop Score & Provenance Breakdown
+<p align="center">
+  <img src="public/screenshots/04-slop-score.png" alt="Slop Score Breakdown" width="48%" />
+  <img src="public/screenshots/05-requirements-assumptions.png" alt="Requirements, Assumptions and Questions" width="48%" />
+</p>
+
+---
+
 ## Architecture
 
 ```text
